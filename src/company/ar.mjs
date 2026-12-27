@@ -109,7 +109,7 @@ export default {
       ["الويب", "HTML وCSS وTailwind وBootstrap وJavaScript وLivewire"],
       ["الذكاء الاصطناعي", "Gemini داخل المنتجات، وCursor وClaude وChatGPT في البناء"],
       ["حول الكود", "Git وCI/CD ومراجعة الكود وScrum وKanban وتحسين محركات البحث تقنيًا"],
-      ["أتعلّم حاليًا", "React، وFlutter الذي بنيت به تطبيق A2Z"],
+      ["أتعلّم حاليًا", "React و\u200e.NET، وFlutter الذي بنيت به تطبيق A2Z"],
     ],
     educationTitle: "التعليم",
     education: "بكالوريوس الحاسبات والمعلومات، جامعة المنصورة، 2012 إلى 2017",

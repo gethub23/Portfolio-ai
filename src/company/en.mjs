@@ -109,7 +109,7 @@ export default {
       ["Web", "HTML, CSS, Tailwind, Bootstrap, JavaScript, Livewire"],
       ["AI", "Gemini inside products, and Cursor, Claude and ChatGPT for building"],
       ["Around the code", "Git, CI/CD, code review, Scrum and Kanban, technical SEO"],
-      ["Learning now", "React, and Flutter, which I used for the A2Z app"],
+      ["Learning now", "React, .NET, and Flutter, which I used for the A2Z app"],
     ],
     educationTitle: "Education",
     education: "Bachelor of Computers and Information, Mansoura University, 2012 to 2017",
