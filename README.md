@@ -1,19 +1,46 @@
-# Portfolio
+# Ahmed Abdullah, portfolio
 
-Personal portfolio site (static HTML/CSS).
+Two connected static sites, each in English and Arabic, with no dependencies.
 
-[![Live site](https://img.shields.io/badge/🌐_Live_site-gethub23.github.io%2FPortfolio-0366d6?style=for-the-badge)](https://gethub23.github.io/Portfolio-ai)
+| Site | For | English | Arabic |
+| --- | --- | --- | --- |
+| Company portfolio | Employers | https://gethub23.github.io/Portfolio-ai/ | https://gethub23.github.io/Portfolio-ai/ar/ |
+| Solutions | Clients | https://gethub23.github.io/Portfolio-ai/solutions/ | https://gethub23.github.io/Portfolio-ai/solutions/ar/ |
 
-**Deployed at:** https://gethub23.github.io/Portfolio/
+## Change something
 
-To show this link in the GitHub repo sidebar: **About** (gear) → **Website** → paste the URL above → Save.
+| To change | Edit |
+| --- | --- |
+| Company portfolio text | `src/company/en.mjs` and `src/company/ar.mjs` |
+| Solutions text | `src/solutions/en.mjs` and `src/solutions/ar.mjs` |
+| Projects | `src/projects.mjs` |
+| Email, phone, links | `src/site.mjs` |
+| Page structure | `src/company/template.mjs`, `src/solutions/template.mjs`, `src/work.mjs` |
+| Colours and shared styles | `css/base.css` |
+| Styles for one site | `css/company.css`, `css/solutions.css` |
+| The game | `play/index.html`, `js/code-wars.js`, `css/play.css` |
 
-## Live site
+## Add or change a project
 
-**[https://gethub23.github.io/Portfolio/](https://gethub23.github.io/Portfolio-ai)**
+Projects live once, in `src/projects.mjs`, and both sites read them from there. Images go in `assets/work/`:
 
-After the first successful workflow run, open **Settings → Pages** on this repository and ensure the source is **GitHub Actions** (not “Deploy from a branch”). The link above is the default GitHub Pages URL for this repo.
+- `<id>.webp`: the website, 1440 pixels wide
+- `<id>-app.webp`: the app, 520 by 1080
 
-## Local preview
+Remove customer details before saving a screenshot. When a project is released, delete its `building: true` line and add its links.
 
-Open `index.html` in a browser, or serve the folder with any static file server.
+## Build
+
+Rebuild and commit the result:
+
+```sh
+node build.mjs
+```
+
+`index.html`, `ar/` and `solutions/` are generated, so edits made there are lost. The build stops if two languages no longer have the same structure.
+
+Pushing to `main` deploys to GitHub Pages.
+
+## Update the CV
+
+Edit `src/cv.html`, open it in Chrome and print it to `Ahmed_Abdullah_CV.pdf` (A4, background graphics on, headers and footers off). Projects are written there separately, so update them together with `src/projects.mjs`.

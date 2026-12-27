@@ -1,0 +1,150 @@
+/*
+ * Shared by both sites. Roughly 60% off-white, 30% sage, 10% tomato red.
+ * Red means "act here": main buttons and the current choice, nothing else.
+ */
+:root {
+  color-scheme: light;
+  --ground: #f7f5ef; --sage: #9caf88; --red: #e8412c;
+  --frame: #ebece1; --card: #fffefb; --ink: #222b1d; --mid: #475140; --low: #5a6552;
+  --action: #cc3320; --action-ink: #fff;
+  --line: color-mix(in srgb, var(--ink) 13%, transparent);
+  --hover: color-mix(in srgb, var(--ink) 6%, transparent);
+  --shadow: color-mix(in srgb, var(--ink) 22%, transparent);
+  --text: Geist, "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --section: clamp(5rem, 10vw, 8.5rem);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 1rem/1.6 var(--text); -webkit-font-smoothing: antialiased; }
+[lang="ar"] body { line-height: 1.8; }
+h1, h2, h3, h4, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { text-wrap: balance; font-weight: 550; }
+p, dd, li { text-wrap: pretty; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+a:hover { text-decoration-thickness: 2px; }
+img { display: block; max-width: 100%; height: auto; }
+bdi { font-variant-numeric: tabular-nums; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--action); outline-offset: 3px; border-radius: 6px; }
+.wrap { width: 100%; max-width: 78rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
+.skip { position: absolute; z-index: 9; inset-inline-start: 1rem; top: -5rem; padding: 0.6rem 1rem; border-radius: 0.6rem; background: var(--ink); color: #fff; }
+.skip:focus { top: 1rem; }
+
+h1 { max-width: 13em; font-size: clamp(2.1rem, 4.3vw, 3.5rem); line-height: 1.08; letter-spacing: -0.03em; }
+h2 { max-width: 40rem; font-size: clamp(1.6rem, 2.7vw, 2.1rem); line-height: 1.25; letter-spacing: -0.02em; }
+h2 span { color: var(--low); }
+h3 { font-size: 1.05rem; line-height: 1.45; }
+h4 { font-size: 0.925rem; font-weight: 550; }
+[lang="ar"] :is(h1, h2) { font-weight: 600; letter-spacing: 0; line-height: 1.4; }
+[lang="ar"] h1 { max-width: 11em; font-size: clamp(2rem, 3.9vw, 3.2rem); }
+
+/* Buttons */
+.button {
+  display: inline-flex; align-items: center; min-height: 2.85rem; padding: 0.4rem 1.3rem; border: 1px solid transparent; border-radius: 3rem;
+  background: var(--action); color: var(--action-ink); font: 500 0.975rem/1.4 var(--text); text-decoration: none; cursor: pointer;
+}
+.button:hover { background: color-mix(in srgb, var(--action) 88%, var(--ink)); }
+.button:active { transform: scale(0.98); }
+.button.quiet { border-color: var(--line); background: var(--card); color: var(--ink); }
+.button.quiet:hover { background: var(--frame); }
+.button.small { min-height: 2.4rem; padding-inline: 1.05rem; font-size: 0.9rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+/* Header and footer */
+.top { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--ground) 90%, transparent); backdrop-filter: blur(14px); }
+.top .wrap { display: flex; align-items: center; gap: 0 1.75rem; min-height: 4rem; }
+.top a:not(.button) { padding-block: 0.6rem; text-decoration: none; }
+.top nav { display: flex; gap: 1.75rem; }
+.top nav, .lang { color: var(--low); font-size: 0.925rem; }
+.top nav a:hover, .lang:hover { color: var(--ink); }
+.name { margin-inline-end: auto; font-weight: 550; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding-block: 2rem 2.5rem; color: var(--low); font-size: 0.925rem; }
+
+/* Opening */
+.hero { padding-block: clamp(3.5rem, 7vw, 6rem) clamp(2.5rem, 5vw, 4rem); }
+.hero p { max-width: 36rem; margin-block: 1.4rem 2rem; color: var(--mid); font-size: 1.125rem; }
+
+/* The project window: a list on the side, the chosen project in the middle */
+.window { display: grid; grid-template-columns: 15.5rem minmax(0, 1fr); gap: 0.75rem; padding: 0.75rem; border-radius: 1.4rem; background: var(--sage); }
+.side { padding: 0.75rem 0.25rem; }
+.side h2 { margin-bottom: 0.75rem; padding-inline: 0.85rem; font-size: 1rem; letter-spacing: 0; }
+.side button { position: relative; display: block; width: 100%; padding: 0.6rem 0.85rem; border: 0; border-radius: 0.8rem; background: none; color: var(--ink); font: inherit; text-align: start; cursor: pointer; }
+.side button :is(b, span) { display: block; line-height: 1.5; }
+.side b { font-weight: 550; }
+.side span { color: #2f3a28; font-size: 0.85rem; }
+.side button:hover { background: color-mix(in srgb, var(--card) 28%, transparent); }
+.side button[aria-pressed="true"] { background: var(--card); }
+.side button[aria-pressed="true"]::after { content: ""; position: absolute; inset-inline-end: 0.85rem; top: 1.1rem; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--red); }
+.main { border-radius: 0.9rem; background: var(--card); overflow: hidden; }
+
+/* Real screens. The products are Arabic, so the app always sits on the left, clear of their headlines. */
+.shot { position: relative; background: var(--frame); overflow: hidden; }
+.shot .web { position: absolute; object-fit: cover; object-position: top; }
+.shot .app { position: absolute; border: solid #1c2118; border-radius: 1.5rem; object-fit: cover; object-position: top; box-shadow: 0 18px 40px var(--shadow); }
+.main .shot { aspect-ratio: 16 / 9; }
+.main .web { top: 7%; right: 4%; width: 84%; height: auto; border-radius: 0.75rem; box-shadow: 0 0 0 1px var(--line), 0 24px 50px -12px var(--shadow); }
+.main .app { left: 4%; top: 19%; width: 21.5%; height: auto; border-width: 5px; }
+/* No website to show yet: two app screens share the stage */
+.main .apps { background: var(--frame); }
+.main .apps .app { left: 25%; top: 8%; width: 23%; }
+.main .apps .app + .app { left: 52%; top: 17%; }
+.info { display: grid; grid-template-columns: 5fr 6fr; gap: 1.5rem 2.5rem; padding: clamp(1.4rem, 3vw, 2.25rem); }
+.info h3 { font-size: 1.5rem; line-height: 1.35; }
+.intro > p:not([class]) { margin-top: 0.9rem; color: var(--mid); font-size: 1.1rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.tags span { padding: 0.1rem 0.7rem; border-radius: 2rem; background: var(--frame); color: var(--mid); font-size: 0.825rem; }
+.intro .tags { margin-top: 0.5rem; }
+.links { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: 0.75rem; }
+.links a { padding-block: 0.4rem; font-weight: 500; }
+
+/* The rest of the projects */
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem 2rem; margin-top: 3rem; }
+.grid .shot { aspect-ratio: 3 / 2; border-radius: 1rem; }
+.grid .web { inset: 0; width: 100%; height: 100%; object-position: right top; }
+.grid .shot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--line); }
+.apps { background: var(--sage); }
+.grid .app { top: 11%; left: 50%; width: 36%; height: auto; border-width: 4px; border-radius: 1.3rem; transform: translateX(-50%); }
+.grid .app:not(:only-child) { left: 31%; }
+.grid .app + .app { top: 22%; left: 69%; }
+.line { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1.1rem; }
+.line h3 { font-size: 1.15rem; }
+.grid li > p:not([class]) { margin-top: 0.3rem; color: var(--low); }
+.tech { margin-top: 0.4rem; color: var(--mid); font-size: 0.9rem; }
+.grid .links { margin-top: 0.25rem; }
+
+/* Sections */
+.block { padding-top: var(--section); }
+.panel { padding: clamp(1.75rem, 5vw, 4rem); border-radius: 1.4rem; background: var(--sage); --low: #2f3a28; --mid: #2f3a28; }
+.panel .button.quiet { border-color: transparent; }
+.ticks { display: grid; gap: 0.6rem; }
+.ticks li { display: flex; gap: 0.75rem; }
+.ticks li::before { content: ""; flex: none; width: 0.75rem; height: 0.4rem; margin-top: 0.5em; border: solid var(--ink); border-width: 0 0 2px 2px; transform: rotate(-45deg); }
+.contact { padding-top: var(--section); }
+.contact .panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); gap: 2.5rem clamp(2rem, 5vw, 4rem); align-items: center; }
+.contact p { max-width: 34rem; margin-block: 1rem 1.75rem; color: var(--mid); }
+.contact .actions + p { margin-bottom: 0; }
+.contact img { width: 100%; border-radius: 0.9rem; }
+
+@media (max-width: 60rem) {
+  .top { position: static; }
+  .top .wrap { flex-wrap: wrap; gap: 0 1.1rem; padding-block: 0.6rem; }
+  .top nav { order: 1; flex-wrap: wrap; width: 100%; gap: 0 1.25rem; }
+  .window { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+  .side { display: flex; gap: 0.25rem; padding: 0; overflow-x: auto; scrollbar-width: none; }
+  .side h2 { position: absolute; clip-path: inset(50%); }
+  .side button { width: auto; padding: 0.55rem 1rem; white-space: nowrap; }
+  .side button span, .side button::after { display: none !important; }
+  .grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 48rem) {
+  .info, .contact .panel { grid-template-columns: minmax(0, 1fr); }
+  .main .shot { aspect-ratio: 5 / 4; }
+  .main .web { right: 0; top: 8%; width: 112%; max-width: none; border-radius: 0.6rem 0 0 0.6rem; }
+  .main .app { left: 5%; top: 24%; width: 31%; border-width: 4px; border-radius: 1.1rem; }
+  .main .apps .app { left: 14%; top: 8%; width: 34%; }
+  .main .apps .app + .app { left: 52%; top: 16%; }
+  .contact img { max-width: 12rem; }
+}
+@media (max-width: 36rem) { .grid { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

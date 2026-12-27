@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Code Wars, a backend quiz game by Ahmed Abdullah</title>
+    <meta name="description" content="Shoot the bugs, beat the boss, answer a backend question.">
+    <link rel="canonical" href="https://gethub23.github.io/Portfolio-ai/play/">
+    <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&display=swap">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/play.css">
+    <script src="../js/code-wars.js" defer></script>
+  </head>
+  <body>
+    <header class="top"><div class="wrap">
+      <a class="name" href="../">Ahmed Abdullah</a>
+      <a class="button small quiet" href="../">Back to the portfolio</a></div>
+    </header>
+    <main class="play wrap">
+      <h1>Code Wars</h1>
+      <p>Shoot the bugs. Each wave has a boss, and beating it unlocks a backend question.</p>
+
+      <div id="cw-shell" class="game">
+        <div class="hud">
+          <span>Score <b id="gm-score">0</b></span>
+          <span>Wave <b id="gm-level">1</b></span>
+          <span>Lives <b id="gm-hp">♥♥♥</b></span>
+          <span>Streak <b id="gm-streak">0✓</b></span>
+          <span>Best <b id="gm-hi">0</b></span>
+        </div>
+        <div class="stage">
+          <canvas id="game-canvas" width="720" height="400"></canvas>
+          <div id="game-overlay" class="overlay">
+            <h2>Ready?</h2>
+            <p>A right answer gives you a shield and rapid fire. A wrong one costs a life.</p>
+            <p class="keys">Move with the arrow keys or A and D. Hold space to fire.</p>
+            <button type="button" class="button" id="cw-start-btn">Start game</button>
+          </div>
+          <div id="q-overlay" class="question" style="display: none" aria-live="polite">
+            <p class="question-top"><span id="q-badge"></span><span><b id="q-timer-lbl">15</b> seconds</span></p>
+            <div class="timer"><div id="q-timer-bar"></div></div>
+            <p id="q-text"></p>
+            <pre id="q-code" hidden></pre>
+            <div id="q-opts"></div>
+            <p id="q-feedback" hidden></p>
+            <button type="button" class="button" id="q-continue" hidden>Continue</button>
+          </div>
+        </div>
+        <div class="controls">
+          <button type="button" id="btn-left" aria-label="Move left">◀</button>
+          <button type="button" id="btn-right" aria-label="Move right">▶</button>
+          <button type="button" id="btn-fire">Fire</button>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

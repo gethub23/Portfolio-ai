@@ -1,699 +1,270 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Ahmed Abdullah | Senior Backend Developer & Team Lead</title>
-    <meta
-      name="description"
-      content="Senior Software Engineer and Backend Architect from Mansoura, Egypt. Laravel, PHP, Node.js, scalable systems, microservices, and team leadership at AAIT."
-    />
-    <meta property="og:title" content="Ahmed Abdullah | Senior Backend Developer" />
-    <meta
-      property="og:description"
-      content="Building scalable systems, clean architectures, and high-performance backends — Laravel, Node.js, distributed systems."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://gethub23.github.io/Portfolio/" />
-    <meta name="theme-color" content="#0b0f17" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=IBM+Plex+Mono:wght@300;400;500&display=swap"
-      rel="stylesheet"
-    />
-
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
-      crossorigin="anonymous"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
-    />
-    <link rel="stylesheet" href="css/main.css" />
-  </head>
-  <body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="90" data-bs-smooth-scroll="true">
-    <div id="cursorGlow" aria-hidden="true"></div>
-
-    <nav id="mainNav" class="navbar navbar-expand-lg fixed-top" aria-label="Primary">
-      <div class="container">
-        <a class="navbar-brand" href="#hero">Ahmed Abdullah</a>
-        <div class="nav-quiz-actions ms-2">
-          <!-- QUICK QUIZ button hidden (kept for later use)
-          <button
-            type="button"
-            class="btn btn-quick-quiz"
-            data-bs-toggle="modal"
-            data-bs-target="#debugGameModal"
-            aria-haspopup="dialog"
-            aria-controls="debugGameModal"
-            aria-label="Open quick quiz"
-          >
-            <i class="bi bi-lightning-charge-fill btn-quick-quiz__icon" aria-hidden="true"></i>
-            <span class="btn-quick-quiz__text">⚡ QUICK QUIZ</span>
-          </button>
-          -->
-          <a
-            class="btn btn-nav-arcade-quiz"
-            href="#arcade"
-            aria-label="Playful quiz games in the arcade section"
-          >
-            <i class="bi bi-stars btn-nav-arcade-quiz__icon" aria-hidden="true"></i>
-            <span class="btn-nav-arcade-quiz__text">🎮 PLAYFUL QUIZ</span>
-          </a>
-        </div>
-        <button
-          class="navbar-toggler ms-auto"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarContent"
-          aria-controls="navbarContent"
-          aria-expanded="false"
-          aria-label="Toggle navigation"
-        >
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarContent">
-          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
-            <li class="nav-item">
-              <a class="nav-link" href="#hero">Home</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#skills">Skills</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#experience">Experience</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#projects">Projects</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#education">Education</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#contact">Contact</a>
-            </li>
-            <li class="nav-item ms-lg-2">
-              <button
-                type="button"
-                class="btn btn-icon"
-                id="themeToggle"
-                aria-label="Switch color theme"
-              >
-                <i class="bi bi-sun-fill" aria-hidden="true"></i>
-              </button>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </nav>
-
-    <header id="hero" class="hero-wrap">
-      <canvas id="particle-canvas" aria-hidden="true"></canvas>
-      <div class="hero-gradient" aria-hidden="true"></div>
-      <div class="hero-orbs" aria-hidden="true">
-        <div class="hero-orb hero-orb--1" data-parallax="0.08"></div>
-        <div class="hero-orb hero-orb--2" data-parallax="0.12"></div>
-        <div class="hero-orb hero-orb--3" data-parallax="0.06"></div>
-      </div>
-      <div class="container hero-content">
-        <div class="row align-items-center gy-4 gx-lg-4">
-          <div class="col-lg-7 col-xl-7">
-            <p class="hero-kicker">
-              <span class="text-gradient">Backend</span> engineering
-            </p>
-            <h1 class="hero-title">
-              Ahmed Abdullah
-              <span class="d-block text-gradient" style="font-size: 0.55em"
-                >Senior Software Engineer</span
-              >
-            </h1>
-            <p class="hero-tagline">
-              I architect backends that hold under real load — APIs, queues, and data paths you can
-              trust when it counts.<br />
-              Team lead, Laravel-first, zero-fluff delivery: clean architecture from day one to
-              production uptime.
-            </p>
-            <p class="hero-typing" aria-label="Primary stack">
-              <span class="text-muted">$ stack</span>
-              <span class="hero-stack-line"
-                >Laravel · Node.js · PHP · MySQL · Redis · WebSockets</span
-              >
-            </p>
-            <div class="hero-actions mt-4">
-              <a class="btn btn-hero-primary btn-lg" href="#contact">Let’s talk</a>
-              <a
-                class="btn btn-hero-cv btn-lg"
-                href="Ahmed_Abdullah_CV.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <i class="bi bi-file-earmark-arrow-down btn-hero-cv__icon" aria-hidden="true"></i>
-                Download CV
-              </a>
-              <div class="hero-quiz-actions" role="group" aria-label="Quiz shortcuts">
-                <!-- QUICK QUIZ button hidden (kept for later use)
-                <button
-                  type="button"
-                  class="btn btn-quick-quiz"
-                  data-bs-toggle="modal"
-                  data-bs-target="#debugGameModal"
-                  aria-haspopup="dialog"
-                  aria-controls="debugGameModal"
-                  aria-label="Open quick quiz"
-                >
-                  <i class="bi bi-lightning-charge-fill btn-quick-quiz__icon" aria-hidden="true"></i>
-                  <span class="btn-quick-quiz__text">⚡ QUICK QUIZ</span>
-                </button>
-                -->
-                <a
-                  class="btn btn-nav-arcade-quiz"
-                  href="#arcade"
-                  aria-label="Playful quiz games in the arcade section"
-                >
-                  <i class="bi bi-stars btn-nav-arcade-quiz__icon" aria-hidden="true"></i>
-                  <span class="btn-nav-arcade-quiz__text">🎮 PLAYFUL QUIZ</span>
-                </a>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-5 col-xl-5 ms-lg-auto">
-            <div
-              class="hero-stats hero-stats--aside"
-              id="heroStatsPanel"
-              role="list"
-              aria-label="Career highlights"
-            >
-              <div class="hero-stat" role="listitem">
-                <span class="hero-stat__value">
-                  <span class="hero-stat__num" data-target="8" data-format="int" data-suffix="+">0</span>
-                </span>
-                <span class="hero-stat__label">Years of experience</span>
-              </div>
-              <div class="hero-stat" role="listitem">
-                <span class="hero-stat__value">
-                  <span class="hero-stat__num" data-target="100" data-format="int" data-suffix="+">0</span>
-                </span>
-                <span class="hero-stat__label">Projects delivered</span>
-              </div>
-              <div class="hero-stat" role="listitem">
-                <span class="hero-stat__value">
-                  <span class="hero-stat__num" data-target="20" data-format="int" data-suffix="K+">0</span>
-                </span>
-                <span class="hero-stat__label">Concurrent users</span>
-              </div>
-              <div class="hero-stat" role="listitem">
-                <span class="hero-stat__value">
-                  <span class="hero-stat__num" data-target="99.99" data-format="float2" data-suffix="%"
-                    >0</span
-                  >
-                </span>
-                <span class="hero-stat__label">Uptime</span>
-              </div>
-            </div>
-          </div>
-        </div>
+<!-- Generated by build.mjs. Edit src/company/ and run: node build.mjs -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahmed Abdullah, full-stack software engineer</title>
+<meta name="description" content="Full-stack software engineer in Mansoura, Egypt. Eight years of Laravel and Node.js systems, with web, mobile and AI on top.">
+<link rel="canonical" href="https://gethub23.github.io/Portfolio-ai/">
+<link rel="alternate" hreflang="en" href="https://gethub23.github.io/Portfolio-ai/">
+<link rel="alternate" hreflang="ar" href="https://gethub23.github.io/Portfolio-ai/ar/">
+<link rel="alternate" hreflang="x-default" href="https://gethub23.github.io/Portfolio-ai/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ahmed Abdullah, full-stack software engineer">
+<meta property="og:description" content="Full-stack software engineer in Mansoura, Egypt. Eight years of Laravel and Node.js systems, with web, mobile and AI on top.">
+<meta property="og:url" content="https://gethub23.github.io/Portfolio-ai/">
+<meta property="og:image" content="https://gethub23.github.io/Portfolio-ai/assets/share-company-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/company.css">
+<meta name="theme-color" content="#f7f5ef">
+<script src="js/site.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ahmed Abdullah","jobTitle":"Full-stack software engineer","url":"https://gethub23.github.io/Portfolio-ai/","image":"https://gethub23.github.io/Portfolio-ai/assets/portrait.jpg","address":{"@type":"PostalAddress","addressLocality":"Mansoura","addressCountry":"EG"},"worksFor":{"@type":"Organization","name":"Awamer Alshabaka (AAIT)"},"sameAs":["https://www.linkedin.com/in/ahmed-abdullah-49b6a8170/","https://github.com/gethub23","https://gitlab.com/aa926626"]}</script>
+</head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wrap">
+        <a class="name" href="./">Ahmed Abdullah</a>
+        <nav aria-label="Main"><a href="#work">Work</a><a href="#expertise">Expertise</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+        <a class="lang" href="ar/" lang="ar" hreflang="ar">العربية</a>
+        <a class="button small quiet" href="solutions/">For clients</a>
       </div>
     </header>
 
-    <main>
-      <section id="skills" class="section-block reveal">
-        <div class="container">
-          <header class="section-head">
-            <p class="section-eyebrow">Capabilities</p>
-            <h2 class="section-title">Skills &amp; tooling</h2>
-            <p class="section-lead">
-              AI-augmented workflow — leveraging frontier models daily to architect faster, debug
-              smarter, and ship with confidence.
-            </p>
-          </header>
-          <div id="skills-root" class="row"></div>
+    <main id="main">
+      <section class="hero wrap">
+        <h1>I build the whole product, from the system to the app.</h1>
+        <p>Full-stack software engineer with more than eight years in production systems, including three leading the team. Backend, web, mobile apps, and AI where it earns its place.</p>
+        <div class="actions">
+          <a class="button" href="mailto:aa926626@gmail.com?subject=An%20engineering%20role">Email me about a role</a>
+          <a class="button quiet" href="Ahmed_Abdullah_CV.pdf" download>Download CV</a>
         </div>
       </section>
 
-      <section id="experience" class="section-block reveal">
-        <div class="container">
-          <header class="section-head">
-            <p class="section-eyebrow">Journey</p>
-            <h2 class="section-title">Professional experience</h2>
-            <p class="section-lead">
-              8+ years of building systems that scale — from solo architect to leading 30-engineer
-              teams.
-            </p>
-          </header>
-          <div id="experience-root"></div>
-        </div>
-      </section>
-
-      <section id="projects" class="section-block reveal">
-        <div class="container">
-          <header class="section-head">
-            <p class="section-eyebrow">Systems</p>
-            <h2 class="section-title">Key projects &amp; domains</h2>
-            <p class="section-lead">
-              6 domains. 100+ systems shipped. Every card below represents a category I’ve owned
-              end-to-end — architecture, delivery, and scale.
-            </p>
-          </header>
-          <div id="projects-root" class="row"></div>
-        </div>
-      </section>
-
-      <section id="arcade" class="section-block reveal" aria-labelledby="arcade-title">
-        <div class="container">
-          <header class="section-head">
-            <p class="section-eyebrow">INTERACTIVE</p>
-            <h2 class="section-title" id="arcade-title">Can you out-think the architect?</h2>
-            <p class="section-lead">
-              Two modes. One engineer's brain. Test how well you know backend systems, design
-              patterns, and real-world architecture decisions.
-            </p>
-            <div class="arcade-modes-copy">
-              <p><strong>⚡ QUICK QUIZ</strong> — 10 questions. No hints. Pure backend knowledge.</p>
-              <p><strong>🎮 PLAYFUL QUIZ</strong> — Relaxed mode with hints and fun explanations.</p>
-            </div>
-          </header>
-
-          <div id="cw-shell" class="sd-shell glass-card overflow-hidden">
-            <div class="sd-windowbar" aria-hidden="true">
-              <div class="sd-windowbar__dots">
-                <span class="sd-dot sd-dot--red"></span>
-                <span class="sd-dot sd-dot--yellow"></span>
-                <span class="sd-dot sd-dot--green"></span>
-              </div>
-              <span class="sd-windowbar__title">backend_challenge.sh</span>
-            </div>
-            <div class="sd-hud d-flex flex-wrap align-items-center justify-content-between gap-2 px-3 py-2">
-              <span class="sd-hud-brand font-monospace small text-muted"
-                >code-wars <span class="sd-hud-accent">v2.0</span></span
-              >
-              <div class="d-flex flex-wrap gap-3 font-monospace small align-items-center">
-                <span class="text-muted">SCORE <span id="gm-score" class="sd-hud-accent">0</span></span>
-                <span class="text-muted">WAVE <span id="gm-level" class="sd-hud-accent">1</span></span>
-                <span class="text-muted">HP <span id="gm-hp" class="sd-hud-hp">♥♥♥</span></span>
-                <span class="text-muted"
-                  >STREAK <span id="gm-streak" class="cw-streak">0✓</span></span
-                >
-              </div>
-            </div>
-
-            <div class="sd-stage position-relative">
-              <canvas id="game-canvas" width="720" height="400" class="sd-canvas"></canvas>
-
-              <div id="game-overlay" class="sd-overlay">
-                <div class="sd-overlay-kicker font-monospace small text-uppercase sd-overlay-kicker--start">
-                  Backend arcade
-                </div>
-                <div class="sd-overlay-title h4 mb-0">Code Wars</div>
-                <p class="sd-overlay-meta small text-muted mb-0 sd-overlay-hint">
-                  Kill the <strong class="text-danger">BOSS</strong> to unlock a question.<br />
-                  <span class="text-success">Correct</span> = shield + rapid fire ·
-                  <span class="text-danger">Wrong</span> = −1 HP<br />
-                  ← → move · Space fire · Mobile: buttons below
-                </p>
-                <button type="button" class="btn btn-glow mt-2" id="cw-start-btn">Start game</button>
-              </div>
-
-              <div
-                id="q-overlay"
-                class="cw-q-overlay flex-column gap-2 p-3 p-md-4 overflow-auto text-start"
-                style="display: none"
-                aria-live="polite"
-              >
-                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 small font-monospace">
-                  <span class="text-danger text-uppercase">Boss intercepted</span>
-                  <span class="text-muted"
-                    >Answer: <span id="q-timer-lbl" class="sd-hud-accent">15</span>s</span
-                  >
-                </div>
-                <div id="q-badge" class="cw-q-badge font-monospace small align-self-start"></div>
-                <div id="q-text" class="cw-q-text small fw-semibold"></div>
-                <pre id="q-code" class="cw-q-code d-none font-monospace small mb-0"></pre>
-                <div id="q-opts" class="d-flex flex-column gap-2"></div>
-                <div id="q-feedback" class="cw-q-feedback d-none small font-monospace"></div>
-                <div class="cw-q-timer-track mt-1">
-                  <div id="q-timer-bar" class="cw-q-timer-bar"></div>
-                </div>
-              </div>
-            </div>
-
-            <div class="sd-controls d-flex flex-wrap align-items-center justify-content-between gap-2 px-3 py-3">
-              <div class="d-flex gap-2">
-                <button type="button" class="btn btn-glass sd-mob-btn" id="btn-left" aria-label="Move left">◀</button>
-                <button type="button" class="btn btn-glass sd-mob-btn" id="btn-right" aria-label="Move right">▶</button>
-              </div>
-              <button type="button" class="btn btn-glow sd-fire-btn font-monospace" id="btn-fire">Fire</button>
-              <div class="font-monospace small text-muted">
-                BEST <span id="gm-hi" class="text-secondary">0</span>
-              </div>
-            </div>
+      <section id="work" class="showcase wrap" aria-labelledby="work-title">
+        <div class="window">
+          <div class="side" role="group" aria-labelledby="work-title">
+            <h2 id="work-title">Recent work</h2>
+            <button type="button" aria-pressed="true" aria-controls="nexon"><b>NEXON</b><span>Loyalty for motor oil</span></button>
+<button type="button" aria-pressed="false" aria-controls="wegclub"><b>Waj Sports Club</b><span>A Saudi sports club</span></button>
+<button type="button" aria-pressed="false" aria-controls="manadib"><b>Manadib</b><span>Shipping between cities</span></button>
+<button type="button" aria-pressed="false" aria-controls="rxprometric"><b>RxPrometricMCQ</b><span>Exam training for pharmacists</span></button>
+<button type="button" aria-pressed="false" aria-controls="rabtah"><b>Rabtah</b><span>A business community</span></button>
+<button type="button" aria-pressed="false" aria-controls="a2z"><b>A2Z Performance</b><span>Online coaching, with AI</span></button>
           </div>
-        </div>
-      </section>
-
-      <section id="education" class="section-block reveal">
-        <div class="container">
-          <header class="section-head">
-            <p class="section-eyebrow">ACADEMIC</p>
-            <h2 class="section-title">Education</h2>
-            <p class="section-lead">
-              The foundation that started it all — built on top of 8+ years of real-world engineering.
-            </p>
-          </header>
-          <div class="edu-grid">
-            <article class="glass-card edu-card">
-              <div class="edu-icon" aria-hidden="true">
-                <i class="bi bi-mortarboard"></i>
-              </div>
-              <div>
-                <h3 class="h5 mb-1">Bachelor of Computers and Information</h3>
-                <p class="mb-2 edu-institution">Mansoura University</p>
-                <p class="mb-3">
-                  <span class="edu-period-badge">2012 — 2017</span>
-                </p>
-                <p class="edu-note mb-3">
-                  Faculty of Computers &amp; Information — strong foundation in algorithms, data
-                  structures, databases, and software engineering principles.
-                </p>
-                <div class="edu-tags" aria-label="Academic focus areas">
-                  <span class="edu-tag">Algorithms</span>
-                  <span class="edu-tag">Data Structures</span>
-                  <span class="edu-tag">Software Engineering</span>
-                </div>
+          <div class="main">
+            <article id="nexon">
+              <div class="shot"><img class="web" src="assets/work/nexon.webp" width="1440" height="960" alt="Screens from NEXON" loading="lazy" decoding="async"><img class="app" src="assets/work/nexon-app.webp" width="520" height="1080" alt="" loading="lazy" decoding="async"></div>
+              <div class="info">
+                <div class="intro"><h3>NEXON</h3><p class="tags"><span>Full-stack</span></p><p>It launched with a million codes. Today it runs on 3.5 million.</p><p class="links"><a href="https://nexonoil.com.sa/">Visit the website</a><a href="https://play.google.com/store/apps/details?id=com.aait.flutter.nexon">Google Play</a></p></div>
+                <dl><div><dt>The hard part</dt><dd>Three versions of the app were in customers’ hands at the same time, all on one system, and rewards had to come from an outside coupon provider.</dd></div>
+<div><dt>What I built</dt><dd>The backend, the website and the control panel. API versioning lets each app version work without breaking the others. Laravel, Node.js, Redis and MySQL.</dd></div>
+<div><dt>What happened</dt><dd>More than 300,000 scans on the first day at 99.99% uptime, then over 50,000 transactions a day.</dd></div></dl>
               </div>
             </article>
-
+<article id="wegclub" hidden>
+              <div class="shot"><img class="web" src="assets/work/wegclub.webp" width="1440" height="960" alt="Screens from Waj Sports Club" loading="lazy" decoding="async"><img class="app" src="assets/work/wegclub-app.webp" width="520" height="1080" alt="" loading="lazy" decoding="async"></div>
+              <div class="info">
+                <div class="intro"><h3>Waj Sports Club</h3><p class="tags"><span>Full-stack</span></p><p>A whole club, from match news to complaints, behind one front door.</p><p class="links"><a href="https://wegclub.com/">Visit the website</a><a href="https://play.google.com/store/apps/details?id=com.cs.wegclub">Google Play</a></p></div>
+                <dl><div><dt>The problem</dt><dd>Fans, members, job seekers and the club’s own administration each need something different, in Arabic and in English.</dd></div>
+<div><dt>What I built</dt><dd>The bilingual website, the backend and the control panel: news, event registration, activities, membership levels, jobs, complaints and annual reports. Laravel, HTML, CSS and Bootstrap.</dd></div>
+<div><dt>AI inside</dt><dd>In the control panel, AI helps the club’s staff write articles and improve them.</dd></div></dl>
+              </div>
+            </article>
+<article id="manadib" hidden>
+              <div class="shot apps"><img class="app" src="assets/work/manadib-app.webp" width="520" height="1080" alt="Screens from Manadib" loading="lazy" decoding="async"><img class="app" src="assets/work/manadib-2-app.webp" width="520" height="1080" alt="" loading="lazy" decoding="async"></div>
+              <div class="info">
+                <div class="intro"><h3>Manadib</h3><p class="tags"><span>Full-stack</span><span>In development</span></p><p>Your parcel travels with someone who was already going there.</p></div>
+                <dl><div><dt>The hard part</dt><dd>An operations room inside the control panel: every trip on one map at the same time, next to its delays and complaints.</dd></div>
+<div><dt>What I built</dt><dd>The backend, the website and the control panel. Couriers bid on each shipment, and the payment is held until the sender confirms delivery. PHP, Node.js, Redis and Tailwind.</dd></div>
+<div><dt>AI inside</dt><dd>Reports on courier performance, cancellations, delays and how people use the system, with suggested improvements.</dd></div></dl>
+              </div>
+            </article>
+<article id="rxprometric" hidden>
+              <div class="shot"><img class="web" src="assets/work/rxprometric.webp" width="1440" height="960" alt="Screens from RxPrometricMCQ" loading="lazy" decoding="async"><img class="app" src="assets/work/rxprometric-app.webp" width="520" height="1080" alt="" loading="lazy" decoding="async"></div>
+              <div class="info">
+                <div class="intro"><h3>RxPrometricMCQ</h3><p class="tags"><span>Full-stack</span></p><p>Pharmacists sit the exam here first, before the one that counts.</p><p class="links"><a href="https://rxprometricmcq.com/">Visit the website</a></p></div>
+                <dl><div><dt>The hard part</dt><dd>A simulation that works just like the Saudi commission’s own exam.</dd></div>
+<div><dt>What I built</dt><dd>All of it, for eight Gulf licensing exams: about 600,000 questions, reports by chapter, packages and referrals. It has reached 7,000 students. Laravel, HTML, CSS and Bootstrap.</dd></div>
+<div><dt>AI inside</dt><dd>It suggests questions, checks existing ones and finds the fault in those students report. About 12 pharmacists review the questions. It also drafts daily articles and watches the SEO of each page.</dd></div></dl>
+              </div>
+            </article>
+<article id="rabtah" hidden>
+              <div class="shot"><img class="web" src="assets/work/rabtah.webp" width="1440" height="960" alt="Screens from Rabtah" loading="lazy" decoding="async"><img class="app" src="assets/work/rabtah-app.webp" width="520" height="1080" alt="" loading="lazy" decoding="async"></div>
+              <div class="info">
+                <div class="intro"><h3>Rabtah</h3><p class="tags"><span>Full-stack</span></p><p>The business groups people keep in ten different chats, in one app.</p><p class="links"><a href="https://rabtah-app.com/">Visit the website</a><a href="https://play.google.com/store/apps/details?id=com.aait.rabta">Google Play</a></p></div>
+                <dl><div><dt>The hard part</dt><dd>So much of it happens live, for many people at once. Node.js carries that side.</dd></div>
+<div><dt>What I built</dt><dd>The backend, the website and the control panel: specialised groups, free and paid channels, classified ads, and memberships that decide what each person can do. PHP, Node.js and Firebase.</dd></div>
+<div><dt>Where it is</dt><dd>Live on the web and on Google Play.</dd></div></dl>
+              </div>
+            </article>
+<article id="a2z" hidden>
+              <div class="shot"><img class="web" src="assets/work/a2z.webp" width="1440" height="960" alt="Screens from A2Z Performance" loading="lazy" decoding="async"><img class="app" src="assets/work/a2z-app.webp" width="520" height="1080" alt="" loading="lazy" decoding="async"></div>
+              <div class="info">
+                <div class="intro"><h3>A2Z Performance</h3><p class="tags"><span>Full-stack</span><span>Launching soon</span></p><p>AI drafts the meal plan. The coach decides what the member eats.</p></div>
+                <dl><div><dt>The hard part</dt><dd>It’s my own product, and the first time I made everything myself, from the design to the mobile app.</dd></div>
+<div><dt>What I built</dt><dd>The website, the member app, the coach panel and the emails. Laravel and Node.js behind them, Flutter for the app, Tailwind for the web, and Claude alongside me for the design.</dd></div>
+<div><dt>AI inside</dt><dd>It helps with meals, workouts, alternatives, plans and follow-up, and studies how members use the app. The coach approves each plan. The build is finished, and I’m preparing the launch.</dd></div></dl>
+              </div>
+            </article>
           </div>
         </div>
       </section>
 
-      <section id="contact" class="section-block reveal">
-        <div class="container">
-          <header class="section-head">
-            <p class="section-eyebrow">Connect</p>
-            <h2 class="section-title">Contact</h2>
-            <p class="section-lead">
-              Open to senior backend roles, architecture discussions, and long-term collaborations.
-              Prefer WhatsApp or email for fastest replies.
-            </p>
-          </header>
-          <div class="glass-card contact-direct-wrap">
-            <p class="contact-direct-headline mb-4">
-              Let's build something. Reach out directly — no forms, no friction.
-            </p>
-            <div class="contact-direct-grid">
-              <a class="contact-direct-card contact-direct-card--primary" href="mailto:aa926626@gmail.com">
-                <span class="contact-direct-card__icon"><i class="bi bi-envelope-fill" aria-hidden="true"></i></span>
-                <span class="contact-direct-card__label">Email</span>
-                <span class="contact-direct-card__value">aa926626@gmail.com</span>
-              </a>
-              <a
-                class="contact-direct-card contact-direct-card--primary"
-                href="https://wa.me/201033323110"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span class="contact-direct-card__icon"><i class="bi bi-whatsapp" aria-hidden="true"></i></span>
-                <span class="contact-direct-card__label">Phone / WhatsApp</span>
-                <span class="contact-direct-card__value">+20 103 332 3110</span>
-              </a>
-              <a
-                class="contact-direct-card"
-                href="https://www.linkedin.com/in/ahmed-abdullah-49b6a8170/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span class="contact-direct-card__icon"><i class="bi bi-linkedin" aria-hidden="true"></i></span>
-                <span class="contact-direct-card__label">LinkedIn</span>
-                <span class="contact-direct-card__value">linkedin.com/in/ahmed-abdullah-49b6a8170</span>
-              </a>
-              <a
-                class="contact-direct-card"
-                href="https://github.com/gethub23"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span class="contact-direct-card__icon"><i class="bi bi-github" aria-hidden="true"></i></span>
-                <span class="contact-direct-card__label">GitHub</span>
-                <span class="contact-direct-card__value">github.com/gethub23</span>
-              </a>
-              <a
-                class="contact-direct-card"
-                href="https://gitlab.com/aa926626"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span class="contact-direct-card__icon"><i class="bi bi-gitlab" aria-hidden="true"></i></span>
-                <span class="contact-direct-card__label">GitLab</span>
-                <span class="contact-direct-card__value">gitlab.com/aa926626</span>
-              </a>
-            </div>
+      <section class="block wrap">
+        <h2>More from 2026. <span>Released products first, then what I’m building now.</span></h2>
+        <ul class="grid"><li>
+            <div class="shot"><img class="web" src="assets/work/thimma.webp" width="1440" height="960" alt="Screens from Thimma" loading="lazy" decoding="async"></div>
+            <div class="line"><h3>Thimma</h3><p class="tags"><span>Full-stack</span></p></div>
+            <p>Both sides approve a debt, then get scheduled reminders. The owner switches each package’s features on or off from the control panel.</p><p class="tech"><bdi>PHP, Laravel</bdi></p><p class="links"><a href="https://thimma.jawharalmahwar.sa/">Visit the website</a><a href="https://play.google.com/store/apps/details?id=com.cs.zemmaa">Google Play</a></p>
+          </li>
+<li>
+            <div class="shot apps"><img class="app" src="assets/work/arenza-app.webp" width="520" height="1080" alt="Screens from Arenza" loading="lazy" decoding="async"><img class="app" src="assets/work/arenza-2-app.webp" width="520" height="1080" alt="" loading="lazy" decoding="async"></div>
+            <div class="line"><h3>Arenza</h3><p class="tags"><span>Backend</span></p></div>
+            <p>Find a free field, book it on the spot, and let each player pay their own share.</p><p class="tech"><bdi>PHP, Laravel</bdi></p><p class="links"><a href="https://play.google.com/store/apps/details?id=com.aait.arenza">Google Play</a></p>
+          </li>
+<li>
+            <div class="shot"><img class="web" src="assets/work/angethni.webp" width="1440" height="960" alt="Screens from Angethni" loading="lazy" decoding="async"></div>
+            <div class="line"><h3>Angethni</h3><p class="tags"><span>Backend</span></p></div>
+            <p>An AI chat answers donors, gives a first idea of whether they can donate, and helps them book. Urgent calls for blood go out from the same place.</p><p class="tech"><bdi>PHP, Laravel, Gemini</bdi></p><p class="links"><a href="https://angethni.com/">Visit the website</a></p>
+          </li>
+<li>
+            <div class="shot"><img class="web" src="assets/work/arabtalnour.webp" width="1440" height="960" alt="Screens from Arabat Alnoor" loading="lazy" decoding="async"></div>
+            <div class="line"><h3>Arabat Alnoor</h3><p class="tags"><span>Backend</span></p></div>
+            <p>Search by category, model, date and branch, with rent-to-own and chat with the company.</p><p class="tech"><bdi>PHP, Laravel</bdi></p><p class="links"><a href="https://arabtalnour.com/">Visit the website</a></p>
+          </li>
+<li>
+            <div class="shot"><img class="web" src="assets/work/supersalla.webp" width="1440" height="960" alt="Screens from Super Sallah" loading="lazy" decoding="async"></div>
+            <div class="line"><h3>Super Sallah</h3><p class="tags"><span>Backend</span></p></div>
+            <p>A supermarket online, with sections, a basket, orders and a wallet.</p><p class="tech"><bdi>PHP, Laravel</bdi></p>
+          </li>
+<li>
+            <div class="shot"><img class="web" src="assets/work/erth.webp" width="1440" height="960" alt="Screens from Café Erth" loading="lazy" decoding="async"></div>
+            <div class="line"><h3>Café Erth</h3><p class="tags"><span>Full-stack</span></p></div>
+            <p>Inspired by historic Cairo, with a menu whose pages turn and a table booking form.</p><p class="links"><a href="https://erth-cafe.pages.dev/">Visit the website</a></p>
+          </li>
+<li>
+            <div class="shot"><img class="web" src="assets/work/joffreys.webp" width="1440" height="960" alt="Screens from Joffrey’s" loading="lazy" decoding="async"></div>
+            <div class="line"><h3>Joffrey’s</h3><p class="tags"><span>Full-stack</span><span>In development</span></p></div>
+            <p>Points arrive straight from the till, connected to a point-of-sale system that leaves little room to adapt. Rewards are redeemed with one-time QR codes.</p>
+          </li>
+<li>
+            <div class="shot apps"><img class="app" src="assets/work/autobis-app.webp" width="520" height="1080" alt="Screens from Autobis" loading="lazy" decoding="async"></div>
+            <div class="line"><h3>Autobis</h3><p class="tags"><span>Full-stack</span><span>In development</span></p></div>
+            <p>Every school trip tracked live from an operations room, with alerts for delays and drivers off their route. Each route is recorded to review later.</p><p class="tech"><bdi>PHP, Node.js</bdi></p>
+          </li>
+<li>
+            <div class="shot"><img class="web" src="assets/work/emdr.webp" width="1440" height="960" alt="Screens from EMDR platform" loading="lazy" decoding="async"></div>
+            <div class="line"><h3>EMDR platform</h3><p class="tags"><span>Full-stack</span><span>In development</span></p></div>
+            <p>A therapy platform built around questions, questionnaires and chat.</p>
+          </li></ul>
+        <p class="private">And one I can’t show: a private ERP for an aluminium manufacturer in Saudi Arabia. Of its 22 modules, 6 are finished.</p>
+      </section>
+
+      <section id="expertise" class="block wrap">
+        <h2>Expert where systems get difficult. <span>Each area comes with the work that proved it.</span></h2>
+        <div class="columns">
+          <div><h3>Systems under heavy load</h3><p>NEXON took 300,000+ scans on its first day, and now runs on 3.5 million codes. Other services answer 10,000+ requests a second in under 100 milliseconds.</p></div>
+<div><h3>Real-time products</h3><p>Operations rooms for Manadib and Autobis that show every trip on one map, and live auctions with 1,000+ simultaneous bidders.</p></div>
+<div><h3>Leading engineers</h3><p>As team lead until March 2026: teams of 5 to 10, with architecture reviews, code standards and a plan stakeholders can follow.</p></div>
+<div><h3>Rescuing older systems</h3><p>Legacy code refactored step by step, and Core Web Vitals improved by 40 to 60%.</p></div>
+<div><h3>Full-stack delivery</h3><p>The system, website and control panel of NEXON, Waj Sports Club, Manadib, RxPrometricMCQ, Rabtah and Thimma. In A2Z, the design and the Flutter app too.</p></div>
+<div><h3>Engineering with AI</h3><p>AI finds faulty questions in RxPrometricMCQ, answers donors in Angethni and drafts plans in A2Z. I also build with Cursor, Claude and ChatGPT every day.</p></div>
+        </div>
+      </section>
+
+      <section class="block wrap">
+        <h2>More than 100 projects in all. <span>These are the other kinds of system I’ve delivered over the years.</span></h2>
+        <div class="kinds">
+          <div><h3>Selling</h3><ul><li>More than 20 multi-vendor marketplaces</li>
+<li>Four live auction platforms</li>
+<li>Classifieds with commission</li>
+<li>Restaurant ordering</li>
+<li>Service and technician marketplaces</li></ul></div>
+<div><h3>Moving</h3><ul><li>Live tracking for 100,000+ deliveries a day</li>
+<li>Ride-hailing</li>
+<li>Freight and cargo</li>
+<li>Courier and shipment tracking</li>
+<li>Mobile car wash</li></ul></div>
+<div><h3>Booking</h3><ul><li>Hotels and flights</li>
+<li>Clinics, pharmacy and radiology</li>
+<li>Gyms and sports clubs</li>
+<li>Events and venues</li></ul></div>
+<div><h3>People and knowledge</h3><ul><li>Learning platforms with live classes, for 20,000+ concurrent users</li>
+<li>Job boards and freelance platforms</li>
+<li>Social networks</li>
+<li>Legal consultations</li>
+<li>Charity management and ERP</li></ul></div>
+        </div>
+      </section>
+
+      <section id="experience" class="block wrap">
+        <h2>Eight years of building, three of them leading the team.</h2>
+        <ol class="jobs">
+          <li><p class="period">March 2026 to now</p><div><h3>Software engineer</h3><p>Awamer Alshabaka (AAIT), Mansoura</p><ul><li>Build products across the stack in Laravel and Node.js: the backend, the website and the control panel.</li>
+<li>Add AI to products, from customer chat to reports and content.</li></ul></div></li>
+<li><p class="period">2023 to March 2026</p><div><h3>Team lead</h3><p>Awamer Alshabaka (AAIT), Mansoura</p><ul><li>Led and mentored teams of 5 to 10 engineers, and set the coding standard through architecture reviews.</li>
+<li>Designed FinTech and e-commerce systems that handle millions of transactions.</li>
+<li>Paid down technical debt by refactoring legacy systems step by step.</li>
+<li>Turned what stakeholders needed into plans engineers could build.</li></ul></div></li>
+<li><p class="period">2018 to 2023</p><div><h3>Senior software engineer</h3><p>Awamer Alshabaka (AAIT), Mansoura</p><ul><li>Delivered more than 100 production projects in logistics, healthcare, education, e-commerce and FinTech.</li>
+<li>Built services that answer 10,000+ requests a second in under 100 milliseconds.</li>
+<li>Improved Core Web Vitals by 40 to 60% on older systems.</li></ul></div></li>
+<li><p class="period">2018 to 2022</p><div><h3>Freelance developer and system architect</h3><p>Remote</p><ul><li>Built custom Laravel and PHP backends, and marketplaces with Stripe and PayPal payments.</li>
+<li>Designed MySQL databases that take 100,000+ transactions a day.</li></ul></div></li>
+        </ol>
+        <div class="background">
+          <div>
+            <h3>What I work with</h3>
+            <dl><div><dt>Backend</dt><dd>PHP, Laravel, Node.js, MySQL, Redis, Firebase, REST APIs, WebSockets, queues</dd></div>
+<div><dt>Web</dt><dd>HTML, CSS, Tailwind, Bootstrap, JavaScript, Livewire</dd></div>
+<div><dt>AI</dt><dd>Gemini inside products, and Cursor, Claude and ChatGPT for building</dd></div>
+<div><dt>Around the code</dt><dd>Git, CI/CD, code review, Scrum and Kanban, technical SEO</dd></div>
+<div><dt>Learning now</dt><dd>React, and Flutter, which I used for the A2Z app</dd></div></dl>
           </div>
+          <div>
+            <h3>Education</h3>
+            <p>Bachelor of Computers and Information, Mansoura University, 2012 to 2017</p>
+            <h3>The starter I clone for every new project</h3>
+            <p>Laravel Project Base is a Laravel 11 starter with a versioned API, an admin panel, roles, notifications, translations and media already in place. It saves me days at the start of each build, and it’s public.</p>
+            <a href="https://github.com/gethub23/my-project-base">See the code on GitHub</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="contact wrap">
+        <div class="panel">
+          <div>
+            <h2>Looking for a senior engineer or a team lead?</h2>
+            <p>I’m open to both. The CV has the full history, and email is the best way to start.</p>
+            <div class="actions">
+              <a class="button" href="mailto:aa926626@gmail.com?subject=An%20engineering%20role">Email me about a role</a>
+              <a class="button quiet" href="Ahmed_Abdullah_CV.pdf" download>Download CV</a>
+            </div>
+            <dl class="reach">
+              <div><dt>Email</dt><dd><a href="mailto:aa926626@gmail.com">aa926626@gmail.com</a></dd></div>
+              <div><dt>Phone and WhatsApp</dt><dd><a href="tel:+201033323110"><bdi dir="ltr">+20 103 332 3110</bdi></a></dd></div>
+              <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/ahmed-abdullah-49b6a8170/">Ahmed Abdullah</a></dd></div>
+              <div><dt>GitHub</dt><dd><a href="https://github.com/gethub23">gethub23</a></dd></div>
+            </dl>
+            <p>Need something built instead? <a href="solutions/">See what I build for clients</a></p>
+          </div>
+          <img src="assets/portrait.jpg" width="400" height="400" loading="lazy" alt="Ahmed Abdullah, smiling, in a dark suit and bow tie">
         </div>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="container d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
-        <span>© <span id="year"></span> Ahmed Abdullah. Built with HTML, Bootstrap &amp; a bit of curiosity.</span>
-        <a class="link-secondary" href="https://gethub23.github.io/Portfolio/" target="_blank" rel="noopener noreferrer"
-          >Previous portfolio</a
-        >
-      </div>
+    <footer class="wrap">
+      <span>© 2026 Ahmed Abdullah</span>
+      <a href="play/">Play Code Wars, a small backend quiz game</a>
     </footer>
-
-    <div class="fab-stack" role="group" aria-label="Terminal shortcut">
-      <button
-        type="button"
-        class="btn btn-glass rounded-pill shadow"
-        id="terminalToggle"
-        aria-controls="terminalPanel"
-        aria-expanded="false"
-      >
-        <i class="bi bi-terminal me-2" aria-hidden="true"></i>Terminal
-      </button>
-    </div>
-
-    <div
-      class="modal fade"
-      id="debugGameModal"
-      tabindex="-1"
-      aria-labelledby="debugGameTitle"
-      aria-hidden="true"
-    >
-      <div class="modal-dialog modal-dialog-centered modal-xl modal-fullscreen-md-down">
-        <div class="modal-content debug-game-modal border-0">
-          <div id="debugGameShell" class="debug-game-shell">
-            <div class="debug-game-modal__inner">
-              <div class="modal-header border-0 pb-0">
-                <h2 class="modal-title h4 debug-game-title" id="debugGameTitle">Quick quiz</h2>
-                <button
-                  type="button"
-                  class="btn-close debug-game-x"
-                  data-bs-dismiss="modal"
-                  aria-label="Close"
-                ></button>
-              </div>
-              <div class="modal-body pt-2">
-                <div id="debugGameCategoryView">
-                  <p class="games-brand text-center text-muted small text-uppercase mb-2">
-                    Portfolio · Quick quiz
-                  </p>
-                  <ul class="nav games-tabs justify-content-center flex-wrap gap-2 mb-3" role="tablist">
-                    <li class="nav-item" role="presentation">
-                      <button
-                        type="button"
-                        class="nav-link games-tab active"
-                        data-category="php"
-                        role="tab"
-                        aria-selected="true"
-                      >
-                        PHP
-                      </button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                      <button type="button" class="nav-link games-tab" data-category="laravel" role="tab" aria-selected="false">
-                        Laravel
-                      </button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                      <button type="button" class="nav-link games-tab" data-category="public" role="tab" aria-selected="false">
-                        Public
-                      </button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                      <button type="button" class="nav-link games-tab" data-category="sqlBuilder" role="tab" aria-selected="false">
-                        SQL Builder
-                      </button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                      <button type="button" class="nav-link games-tab" data-category="systemDesign" role="tab" aria-selected="false">
-                        System Design
-                      </button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                      <button type="button" class="nav-link games-tab" data-category="apiDiagnosis" role="tab" aria-selected="false">
-                        API Diagnosis
-                      </button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                      <button type="button" class="nav-link games-tab" data-category="eventQueues" role="tab" aria-selected="false">
-                        Queues &amp; events
-                      </button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                      <button type="button" class="nav-link games-tab" data-category="dataLayer" role="tab" aria-selected="false">
-                        Data layer
-                      </button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                      <button type="button" class="nav-link games-tab" data-category="reliabilityOps" role="tab" aria-selected="false">
-                        Reliability &amp; ops
-                      </button>
-                    </li>
-                  </ul>
-                  <p class="text-center debug-game-lead mb-4 px-md-4" id="gamesCategoryBlurb"></p>
-                  <div class="text-center">
-                    <button type="button" class="btn debug-game-primary btn-lg px-5" id="gamesStartBtn">
-                      Start 5 rounds
-                    </button>
-                  </div>
-                </div>
-
-                <div id="debugGameQuizView" class="d-none">
-                  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 small font-monospace">
-                    <span class="debug-game-accent" id="debugRoundLabel">Round 1 of 5</span>
-                    <span class="badge rounded-pill debug-game-badge" id="debugCategoryBadge">SQL Builder</span>
-                    <span class="debug-game-accent" id="debugScoreLabel">Score: 0 / 5</span>
-                  </div>
-                  <p class="debug-game-prompt fw-semibold" id="debugPrompt"></p>
-                  <p
-                    class="games-options-label small text-uppercase text-muted mb-2 d-none"
-                    id="debugOptionsLabel"
-                  >
-                    Select the correct response:
-                  </p>
-                  <div id="debugCodeWrap" class="debug-code-wrap mb-2 d-none">
-                    <div id="debugCodeBlock" class="debug-code-block font-monospace"></div>
-                    <p class="debug-code-hint small mt-2 mb-0 d-none" id="debugCodeHint"></p>
-                  </div>
-                  <div id="debugOptions" class="row g-0"></div>
-                  <p class="debug-explain small mt-3 d-none" id="debugExplain" role="status"></p>
-                  <div class="debug-progress mt-4">
-                    <div class="debug-progress__bar" id="debugProgressBar"></div>
-                  </div>
-                  <button type="button" class="btn btn-link debug-game-muted px-0 mt-2" id="debugQuizBack">
-                    ← Change category
-                  </button>
-                </div>
-
-                <div id="sqlBuilderView" class="d-none">
-                  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 small font-monospace">
-                    <span class="debug-game-accent" id="sqlRoundLabel">Challenge 1 of 5</span>
-                    <span class="badge rounded-pill debug-game-badge" id="sqlCategoryBadge">SQL Builder</span>
-                    <span class="debug-game-accent" id="sqlScoreLabel">Score: 0 / 5</span>
-                    <span class="debug-game-accent ms-md-auto" id="sqlTimeLabel">Time: 90s</span>
-                  </div>
-                  <div class="sql-task-panel mb-3">
-                    <div class="sql-panel-label text-uppercase small text-muted mb-2">Task</div>
-                    <p class="sql-task-body mb-0" id="sqlTaskBody"></p>
-                  </div>
-                  <div class="sql-schema-panel mb-3">
-                    <div class="sql-panel-label text-uppercase small text-muted mb-2">Schema</div>
-                    <div class="sql-schema-lines font-monospace small" id="sqlSchemaLines"></div>
-                  </div>
-                  <div class="sql-panel-label text-uppercase small text-muted mb-2">Available clauses</div>
-                  <div class="sql-token-bank d-flex flex-wrap gap-2 mb-3" id="sqlTokenBank"></div>
-                  <div class="sql-panel-label text-uppercase small text-muted mb-2">Your query</div>
-                  <div class="sql-build-strip d-flex flex-wrap align-items-center gap-2 mb-3" id="sqlBuildStrip"></div>
-                  <p class="sql-feedback small mb-3 d-none" id="sqlFeedback" role="status"></p>
-                  <div class="d-flex flex-wrap gap-2 align-items-center">
-                    <button type="button" class="btn debug-game-primary" id="sqlRunBtn">
-                      <i class="bi bi-play-fill me-1" aria-hidden="true"></i>Run query
-                    </button>
-                    <button type="button" class="btn btn-outline-light border-opacity-25" id="sqlClearBtn">Clear</button>
-                  </div>
-                  <button type="button" class="btn btn-link debug-game-muted px-0 mt-2" id="sqlQuizBack">
-                    ← Change category
-                  </button>
-                </div>
-
-                <div id="debugGameResultView" class="d-none text-center py-4">
-                  <p class="debug-game-accent text-uppercase small mb-2">Results</p>
-                  <h3 class="h4 text-white mb-2" id="debugResultHeadline">Session complete</h3>
-                  <p class="debug-game-lead mb-4" id="debugResultScore">0 / 5 correct</p>
-                  <button
-                    type="button"
-                    class="btn debug-game-primary me-2"
-                    id="debugQuizClose"
-                    data-bs-dismiss="modal"
-                  >
-                    Close
-                  </button>
-                  <button type="button" class="btn btn-outline-light border-opacity-25" id="debugQuizPlayAgain">
-                    Play another round
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div id="terminalPanel" role="dialog" aria-label="Mini terminal">
-      <div class="term-header">
-        <span class="term-dots" aria-hidden="true"
-          ><span class="r"></span><span class="y"></span><span class="g"></span
-        ></span>
-        <span>debug-session@portfolio</span>
-      </div>
-      <div id="terminalLog"></div>
-      <div class="term-input-row">
-        <span class="term-prompt" aria-hidden="true">&gt;</span>
-        <input
-          id="terminalInput"
-          type="text"
-          autocomplete="off"
-          spellcheck="false"
-          aria-label="Terminal command input"
-        />
-      </div>
-    </div>
-
-    <div id="easterEggBanner" role="status" aria-live="polite"></div>
-    <div id="copyEmailToast" role="status" aria-live="polite"></div>
-
-    <script
-      src="https://code.jquery.com/jquery-3.7.1.min.js"
-      integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
-      crossorigin="anonymous"
-      defer
-    ></script>
-    <script
-      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
-      crossorigin="anonymous"
-      defer
-    ></script>
-    <script src="js/portfolio-data.js" defer></script>
-    <script src="js/technical-games-data.js" defer></script>
-    <script src="js/legacy-quiz-data.js" defer></script>
-    <script src="js/sql-builder-challenges.js" defer></script>
-    <script src="js/theme.js" defer></script>
-    <script src="js/scroll-reveal.js" defer></script>
-    <script src="js/particles.js" defer></script>
-    <script src="js/terminal.js" defer></script>
-    <script src="js/debug-game.js" defer></script>
-    <script src="js/code-wars.js" defer></script>
-    <script src="js/render.js" defer></script>
-    <script src="js/main.js" defer></script>
-    <script>
-      document.getElementById("year").textContent = new Date().getFullYear();
-    </script>
   </body>
 </html>

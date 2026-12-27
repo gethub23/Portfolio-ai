@@ -1,6 +1,6 @@
 /**
  * Code Wars v2.0 — hybrid arcade + boss Q&A (from index_4.html).
- * Portfolio build: boot, mobile capture, no ctx.ellipse, no inline onclick.
+ * Runs on /play/. Needs the markup in play/index.html and css/play.css.
  */
 (function () {
   "use strict";
@@ -16,9 +16,8 @@
         if (ov0) {
           ov0.style.display = "flex";
           ov0.innerHTML =
-            '<div class="sd-overlay-kicker font-monospace small text-uppercase sd-overlay-kicker--start">Backend arcade</div>' +
-            '<div class="sd-overlay-title h4 mb-0">Canvas not supported</div>' +
-            '<p class="sd-overlay-meta small text-muted mb-0 sd-overlay-hint">Your browser does not support the canvas 2D context. Try updating the browser.</p>';
+            '<h2>Canvas not supported</h2>' +
+            '<p>Your browser does not support the canvas 2D context. Try updating the browser.</p>';
         }
         return;
       }
@@ -26,10 +25,10 @@
         H = 400;
 
   const C = {
-    bg:'#060a10', grid:'#0c1220', accent:'#00c896',
-    blue:'#1a7dff', red:'#ff6b6b', yellow:'#f5a623',
+    bg:'#16211b', grid:'#22332a', accent:'#a9dcbf',
+    blue:'#7fb8d6', red:'#ff6b6b', yellow:'#f5a623',
     purple:'#a855f7', muted:'#6b7b93', text:'#dce4f0',
-    ship:'#00c896', bullet:'#00ffbb', shield:'#1a7dff'
+    ship:'#a9dcbf', bullet:'#d3f0de', shield:'#7fb8d6'
   };
 
   // ── Q&A BANK (20 questions, 4 categories) ──────────────────
@@ -88,7 +87,7 @@
     { cat:'ARCHITECTURE', color:'#e879f9',
       q: "What pattern does this describe: 'Every state change is stored as an immutable event. Current state is rebuilt by replaying events.'",
       opts:["CQRS","Event Sourcing","Microservices","Repository Pattern"], ans:1,
-      exp:"Event Sourcing stores every mutation as an append-only event. It provides full audit trail, time-travel, and is mandatory in FinTech." },
+      exp:"Event Sourcing stores every mutation as an append-only event. It gives a full audit trail and lets you rebuild past state, which is why ledgers often use it." },
     { cat:'ARCHITECTURE', color:'#e879f9',
       q: "What does SOLID stand for? Which principle says 'a class should have only ONE reason to change'?",
       opts:["Open/Closed","Dependency Inversion","Single Responsibility","Liskov Substitution"], ans:2,
@@ -127,9 +126,12 @@
   // shuffle utility
   function shuffle(arr){ return arr.slice().sort(()=>Math.random()-.5); }
 
+  function readBest(){ try { return Number(localStorage.getItem('code-wars-best'))||0; } catch { return 0; } }
+  function saveBest(){ try { localStorage.setItem('code-wars-best',hi); } catch { /* private browsing */ } }
+
   // ── STATE ──────────────────────────────────────────
   let running=false, paused=false, over=false;
-  let score=0, hi=0, hp=3, wave=1, frame=0;
+  let score=0, hi=readBest(), hp=3, wave=1, frame=0;
   let streak=0, totalCorrect=0;
   let player, bullets, enemies, particles, pops, stars;
   let keys={}, fireCD=0, shakeF=0, waveMsg='', waveMsgTimer=0;
@@ -240,7 +242,7 @@
   }
 
   function drawGrid(){
-    ctx.strokeStyle='#0c1220';ctx.lineWidth=.5;
+    ctx.strokeStyle='#22332a';ctx.lineWidth=.5;
     for(let x=0;x<=W;x+=44){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
     for(let y=0;y<=H;y+=44){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
   }
@@ -258,7 +260,7 @@
     }
     // engine glow
     const g=ctx.createRadialGradient(px,py+16,0,px,py+16,16);
-    g.addColorStop(0,'rgba(0,200,150,.85)');g.addColorStop(1,'rgba(0,200,150,0)');
+    g.addColorStop(0,'rgba(169,220,191,.85)');g.addColorStop(1,'rgba(169,220,191,0)');
     ctx.fillStyle=g;ctx.beginPath();ctx.arc(px,py+16,16,0,Math.PI*2);ctx.fill();
     // rapid indicator
     if(player.rapidTimer>0){
@@ -278,7 +280,7 @@
     ctx.closePath();ctx.fill();
     ctx.shadowBlur=0;
     // cockpit
-    ctx.fillStyle='rgba(0,220,180,.45)';
+    ctx.fillStyle='rgba(220,245,230,.45)';
     ctx.save();
     ctx.translate(px, py - 2);
     ctx.scale(1, 8 / 5);
@@ -306,7 +308,7 @@
     ctx.fillRect(-bw/2,-e.h/2-8,bw*(e.hp/e.maxHp),bh);
     // label
     ctx.fillStyle=e.color;
-    ctx.font=`bold ${e.isBoss?13:11}px IBM Plex Mono,monospace`;
+    ctx.font=`bold ${e.isBoss?13:11}px Geist,monospace`;
     ctx.textAlign='center';ctx.textBaseline='middle';
     ctx.fillText(e.label,0,0);
     ctx.shadowBlur=0;
@@ -362,28 +364,28 @@
 
     // code
     const codeEl=document.getElementById('q-code');
-    if(qaCurrent.code){codeEl.style.display='block';codeEl.textContent=qaCurrent.code;}
-    else codeEl.style.display='none';
+    codeEl.hidden=!qaCurrent.code;
+    codeEl.textContent=qaCurrent.code||'';
 
     // options
     const optsEl=document.getElementById('q-opts');
     optsEl.innerHTML='';
-    qaCurrent.opts.forEach((o,i)=>{
+    shuffle(qaCurrent.opts.map((_,i)=>i)).forEach((i,position)=>{
       const btn=document.createElement('button');
-      btn.textContent=String.fromCharCode(65+i)+'.  '+o;
-      btn.style.cssText=`font-family:var(--mono);font-size:.78rem;text-align:left;padding:.65rem 1rem;border-radius:4px;border:1px solid var(--border2);background:transparent;color:var(--text);cursor:pointer;transition:all .2s;letter-spacing:.02em;width:100%`;
-      btn.addEventListener('mouseenter',()=>{if(!qaAnswered){btn.style.borderColor=C.accent;btn.style.color=C.accent;}});
-      btn.addEventListener('mouseleave',()=>{if(!qaAnswered){btn.style.borderColor='';btn.style.color='';}});
+      btn.type='button';
+      btn.dataset.option=i;
+      btn.textContent=String.fromCharCode(65+position)+'.  '+qaCurrent.opts[i];
       btn.addEventListener('click',()=>answerQ(i,btn));
       optsEl.appendChild(btn);
     });
 
     // feedback
-    document.getElementById('q-feedback').style.display='none';
+    document.getElementById('q-feedback').hidden=true;
+    document.getElementById('q-continue').hidden=true;
 
     // timer
     qaTimer=qaMaxTime;
-    document.getElementById('q-timer-lbl').textContent=qaTimer+'s';
+    document.getElementById('q-timer-lbl').textContent=qaTimer;
     document.getElementById('q-timer-bar').style.width='100%';
     document.getElementById('q-timer-bar').style.background=C.accent;
 
@@ -393,7 +395,7 @@
       const pct=Math.max(0,1-elapsed/qaMaxTime);
       document.getElementById('q-timer-bar').style.width=(pct*100)+'%';
       const sLeft=Math.max(0,qaMaxTime-Math.floor(elapsed));
-      document.getElementById('q-timer-lbl').textContent=sLeft+'s';
+      document.getElementById('q-timer-lbl').textContent=sLeft;
       document.getElementById('q-timer-bar').style.background=pct<.35?C.red:pct<.6?C.yellow:C.accent;
       if(elapsed>=qaMaxTime){clearInterval(qaTimerID);answerQ(-1,null);}
     },250);
@@ -409,20 +411,21 @@
     const opts=document.getElementById('q-opts').children;
 
     // color all buttons
-    Array.from(opts).forEach((b,i)=>{
+    Array.from(opts).forEach(b=>{
+      const i=Number(b.dataset.option);
       b.style.cursor='default';
       if(i===qaCurrent.ans){
-        b.style.borderColor=C.accent;b.style.background='rgba(0,200,150,.1)';b.style.color=C.accent;
+        b.style.borderColor=C.accent;b.style.background='rgba(169,220,191,.1)';b.style.color=C.accent;
       } else if(i===idx&&!correct){
         b.style.borderColor=C.red;b.style.background='rgba(255,107,107,.08)';b.style.color=C.red;
       }
     });
 
     const fb=document.getElementById('q-feedback');
-    fb.style.display='block';
+    fb.hidden=false;
     if(correct){
       streak++;totalCorrect++;
-      fb.style.background='rgba(0,200,150,.07)';fb.style.border='1px solid rgba(0,200,150,.2)';fb.style.color=C.accent;
+      fb.style.background='rgba(169,220,191,.07)';fb.style.border='1px solid rgba(169,220,191,.2)';fb.style.color=C.accent;
       fb.textContent='✓ Correct! '+qaCurrent.exp;
     } else {
       streak=0;
@@ -431,7 +434,10 @@
     }
     updateHUD();
 
-    setTimeout(()=>closeQuestion(correct), 2800);
+    const next=document.getElementById('q-continue');
+    next.hidden=false;
+    next.onclick=()=>closeQuestion(correct);
+    next.scrollIntoView({block:'nearest'});
   }
 
   function closeQuestion(wasCorrect){
@@ -456,8 +462,12 @@
   }
 
   // ── MAIN LOOP ──────────────────────────────────────
-  function loop(){
+  let lastTick=0;
+  function loop(now){
     if(!running||over||qaActive)return;
+    // Movement is per frame, so cap the rate: otherwise 120Hz screens play twice as fast.
+    if(now-lastTick<12.5){requestAnimationFrame(loop);return;}
+    lastTick=now;
     frame++;
     if(shakeF>0)shakeF--;
 
@@ -474,7 +484,7 @@
       ctx.save();
       ctx.globalAlpha=Math.min(1,(bossWarning/40))*(.5+.5*Math.sin(frame*.15));
       ctx.fillStyle='rgba(255,59,59,.08)';ctx.fillRect(0,0,W,H);
-      ctx.fillStyle=C.red;ctx.font='bold 15px IBM Plex Mono,monospace';
+      ctx.fillStyle=C.red;ctx.font='bold 15px Geist,monospace';
       ctx.textAlign='center';ctx.textBaseline='middle';
       ctx.shadowBlur=10;ctx.shadowColor=C.red;
       ctx.fillText('⚠  BOSS INCOMING — KILL IT TO UNLOCK QUESTION  ⚠',W/2,H/2);
@@ -486,7 +496,7 @@
       waveMsgTimer--;
       ctx.save();
       ctx.globalAlpha=Math.min(1,waveMsgTimer/30);
-      ctx.fillStyle=C.accent;ctx.font='bold 26px DM Sans,sans-serif';
+      ctx.fillStyle=C.accent;ctx.font='bold 26px Geist,sans-serif';
       ctx.textAlign='center';ctx.textBaseline='middle';
       ctx.shadowBlur=18;ctx.shadowColor=C.accent;
       ctx.fillText(waveMsg,W/2,H/2-40);
@@ -582,14 +592,14 @@
     pops=pops.filter(p=>{
       p.y+=p.vy;p.life-=.022;
       ctx.globalAlpha=p.life;
-      ctx.fillStyle=p.color;ctx.font='bold 13px IBM Plex Mono,monospace';
+      ctx.fillStyle=p.color;ctx.font='bold 13px Geist,monospace';
       ctx.textAlign='center';ctx.textBaseline='middle';
       ctx.fillText(p.txt,p.x,p.y);ctx.globalAlpha=1;
       return p.life>0;
     });
 
     // ground line
-    ctx.strokeStyle='rgba(0,200,150,.15)';ctx.lineWidth=1;
+    ctx.strokeStyle='rgba(169,220,191,.15)';ctx.lineWidth=1;
     ctx.beginPath();ctx.moveTo(0,H-18);ctx.lineTo(W,H-18);ctx.stroke();
 
     drawPlayer();
@@ -614,15 +624,15 @@
     clearInterval(qaTimerID);
     document.getElementById('q-overlay').style.display='none';
     if(score>hi)hi=score;
+    saveBest();
     updateHUD();
-    const rank=totalCorrect>=8?'Backend Architect 🚀':totalCorrect>=5?'Senior Engineer 🔧':totalCorrect>=2?'Mid-Level Dev 💻':'Keep studying 📖';
+    const rank=totalCorrect>=8?'That’s architect level.':totalCorrect>=5?'That’s senior level.':totalCorrect>=2?'A solid start.':'Another round will help.';
     const ov=document.getElementById('game-overlay');
     ov.innerHTML=`
-      <div style="font-family:var(--mono);font-size:.68rem;color:#ff6b6b;letter-spacing:.2em">SERVER DOWN</div>
-      <div style="font-size:1.6rem;font-weight:700;color:var(--text);font-family:'DM Sans',sans-serif">Wave ${wave} reached</div>
-      <div style="font-family:var(--mono);font-size:.85rem;color:var(--accent)">Score: ${score} &nbsp;·&nbsp; Best: ${hi}</div>
-      <div style="font-family:var(--mono);font-size:.75rem;color:var(--muted)">Questions answered: ${totalCorrect} correct &nbsp;·&nbsp; ${rank}</div>
-      <button type="button" class="btn btn-glow mt-3" id="cw-retry-btn">&#9654; Try again</button>
+      <h2>You reached wave ${wave}</h2>
+      <p>Score ${score}, best ${hi}.</p>
+      <p>${totalCorrect} questions right. ${rank}</p>
+      <button type="button" class="button" id="cw-retry-btn">Play again</button>
     `;
     ov.style.display='flex';
     wireRetry();
@@ -653,7 +663,7 @@
     if(isFormField(e.target)) return;
     if(['ArrowLeft','ArrowRight',' '].includes(e.key)){
       const r=canvas.getBoundingClientRect();
-      if(r.top<window.innerHeight&&r.bottom>0&&running) e.preventDefault();
+      if(r.top<window.innerHeight&&r.bottom>0&&running&&!qaActive) e.preventDefault();
     }
     syncKeyFromEvent(e,true);
   }, true);
@@ -791,9 +801,8 @@
       if (ov) {
         ov.style.display = "flex";
         ov.innerHTML =
-          '<div class="sd-overlay-kicker font-monospace small text-uppercase sd-overlay-kicker--start">Backend arcade</div>' +
-          '<div class="sd-overlay-title h4 mb-0">Game failed to start</div>' +
-          '<p class="sd-overlay-meta small text-muted mb-0 sd-overlay-hint">Please refresh the page. If the issue persists, try a different browser.</p>';
+          '<h2>Game failed to start</h2>' +
+          '<p>Please refresh the page. If the issue persists, try a different browser.</p>';
       }
       try {
         // eslint-disable-next-line no-console
