@@ -44,7 +44,7 @@ Pushing to `main` deploys to GitHub Pages.
 
 ## Update the CV
 
-Edit `src/cv.html`, open it in Chrome and print it to `Ahmed_Abdullah_CV.pdf` (A4, background graphics on, headers and footers off). Projects are written there separately, so update them together with `src/projects.mjs`.
+Both CVs come from `src/cv.html`. Edit it, open it in Chrome and print it to `Ahmed_Abdullah_CV.pdf`, then open `src/cv.html?focus=backend` and print it to `Ahmed_Abdullah_CV_Backend.pdf` (A4, background graphics on, headers and footers off). Projects are written there separately, so update them together with `src/projects.mjs`.
 
 ## Motion
 

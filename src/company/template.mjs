@@ -30,7 +30,7 @@ export const page = (raw) => {
     url: site.url + t.path,
     image: site.url + "assets/portrait.jpg",
     address: { "@type": "PostalAddress", addressLocality: "Mansoura", addressCountry: "EG" },
-    worksFor: { "@type": "Organization", name: "Awamer Alshabaka (AAIT)" },
+    worksFor: { "@type": "Organization", name: "Creative System (CS)" },
     sameAs: [site.linkedin, site.github, site.gitlab],
   }).replace(/</g, "\\u003c");
 

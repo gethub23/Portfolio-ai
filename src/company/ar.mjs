@@ -65,7 +65,7 @@ export default {
     jobs: [
       {
         role: "مهندس برمجيات",
-        place: "أوامر الشبكة (AAIT)، المنصورة",
+        place: "Creative System (CS)، شركة برمجيات سعودية",
         period: "مارس 2026 حتى الآن",
         points: [
           "أبني المنتجات كاملة بـ Laravel وNode.js: النظام الخلفي والموقع ولوحة التحكم.",

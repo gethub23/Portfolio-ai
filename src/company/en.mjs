@@ -65,7 +65,7 @@ export default {
     jobs: [
       {
         role: "Software engineer",
-        place: "Awamer Alshabaka (AAIT), Mansoura",
+        place: "Creative System (CS), Saudi software company",
         period: "March 2026 to now",
         points: [
           "Build products across the stack in Laravel and Node.js: the backend, the website and the control panel.",
