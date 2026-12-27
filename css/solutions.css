@@ -1,25 +1,37 @@
 /* Client site */
-/* This site opens on sage, the company site on off-white */
-.hero, .showcase { position: relative; }
-.hero::before { content: ""; position: absolute; z-index: -1; inset-block: 0 -16rem; inset-inline: calc(50% - 50vw); background: var(--sage); }
-.hero p { color: #2f3a28; }
-.showcase .window { box-shadow: 0 0 0 1px var(--line), 0 30px 60px -20px var(--shadow); background: var(--frame); }
-.showcase .side span { color: var(--low); }
-.showcase .side button:hover { background: var(--hover); }
-.showcase .side button[aria-pressed="true"] { background: var(--card); }
+/* This site opens on rose, and the project window overlaps the two colours */
+.hero { padding-bottom: 17rem; background: var(--mist); --mid: var(--on-mist); }
+.showcase { margin-top: -14rem; }
+.showcase .window { box-shadow: 0 30px 60px -20px var(--shadow); }
+.panel.ai { --mid: var(--on-mist); --low: var(--on-mist); background: var(--mist); color: var(--ink); }
 .info h4 { margin-bottom: 0.8rem; font-size: 1rem; }
 .info .ticks { color: var(--mid); }
 
-.split { display: grid; grid-template-columns: 4fr 8fr; gap: 2rem 2.5rem; }
+.solutions { margin-top: 2.5rem; }
 details { border-top: 1px solid var(--line); }
+@supports selector(::details-content) {
+  @media (prefers-reduced-motion: no-preference) {
+    :root { interpolate-size: allow-keywords; }
+    ::details-content { height: 0; overflow: clip; opacity: 0; transition: height 0.45s var(--ease), opacity 0.35s, content-visibility 0.45s allow-discrete; }
+    [open]::details-content { height: auto; opacity: 1; }
+    summary::after { transition: transform 0.35s var(--ease); }
+  }
+}
 details:last-child { border-bottom: 1px solid var(--line); }
 summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1.15rem; cursor: pointer; list-style: none; }
 summary::-webkit-details-marker { display: none; }
 summary::after { content: ""; flex: none; width: 0.55rem; height: 0.55rem; margin-inline-end: 0.4rem; border: solid var(--low); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
 details[open] summary::after { transform: rotate(-135deg); }
-summary h3 { font-size: 1.2rem; }
+summary h3 { font-size: clamp(1.25rem, 2.2vw, 1.65rem); }
+figure { margin: 0; }
+figure img { width: 100%; aspect-ratio: 3 / 2; border-radius: 1rem; object-fit: cover; object-position: right top; box-shadow: 0 0 0 1px var(--line); }
+figure .phone { object-fit: contain; object-position: center; padding-block: 1rem; background: var(--mist); }
+figcaption { margin-top: 0.6rem; color: var(--low); font-size: 0.925rem; }
+.ai { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 0 clamp(2rem, 5vw, 4rem); }
+.ai > img { width: 100%; border-radius: 1rem; box-shadow: 0 24px 50px -16px var(--shadow); }
+.ai .pair { grid-column: 1 / -1; }
 summary:hover h3 { text-decoration: underline 1px; text-underline-offset: 0.25em; }
-.inside { display: grid; grid-template-columns: 1fr 1.3fr; gap: 1.25rem 2.5rem; padding-bottom: 1.75rem; color: var(--mid); }
+.inside { display: grid; grid-template-columns: 1fr 1.25fr 1.25fr; gap: 1.25rem 2.5rem; padding-bottom: 1.75rem; color: var(--mid); }
 .inside h4 { margin-bottom: 0.7rem; color: var(--ink); }
 .inside a { display: inline-block; margin-top: 1rem; padding-block: 0.4rem; color: var(--action); font-weight: 500; }
 
@@ -34,11 +46,12 @@ summary:hover h3 { text-decoration: underline 1px; text-underline-offset: 0.25em
 
 .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; margin-top: 3rem; counter-reset: step; }
 .steps li { counter-increment: step; }
-.steps li::before { content: counter(step); display: grid; place-items: center; width: 2.4rem; height: 2.4rem; margin-bottom: 1rem; border-radius: 50%; background: var(--sage); font-weight: 550; line-height: 1; }
+.steps li::before { content: counter(step); display: grid; place-items: center; width: 2.4rem; height: 2.4rem; margin-bottom: 1rem; border-radius: 50%; background: var(--mist); font-weight: 550; line-height: 1; }
 .steps p { margin-top: 0.35rem; color: var(--low); }
 
 @media (max-width: 60rem) { .steps, .figures { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 48rem) {
-  .split, .inside, .pair { grid-template-columns: minmax(0, 1fr); }
+  .inside, .pair, .ai { grid-template-columns: minmax(0, 1fr); }
+  .ai > img { margin-top: 1.75rem; }
 }
 @media (max-width: 30rem) { .steps { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; } }

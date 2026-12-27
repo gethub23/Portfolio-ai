@@ -26,6 +26,7 @@ Projects live once, in `src/projects.mjs`, and both sites read them from there. 
 
 - `<id>.webp`: the website, 1440 pixels wide
 - `<id>-app.webp`: the app, 520 by 1080
+- `<id>-mark.webp`: the small picture inside the story sentence, 300 by 182
 
 Remove customer details before saving a screenshot. When a project is released, delete its `building: true` line and add its links.
 
@@ -44,3 +45,7 @@ Pushing to `main` deploys to GitHub Pages.
 ## Update the CV
 
 Edit `src/cv.html`, open it in Chrome and print it to `Ahmed_Abdullah_CV.pdf` (A4, background graphics on, headers and footers off). Projects are written there separately, so update them together with `src/projects.mjs`.
+
+## Motion
+
+The splash and the page animations are in the last part of `css/base.css`; the scroll reveals are in `js/site.js`. The splash shows once per visit. Visitors who ask their system for reduced motion see none of it.

@@ -24,11 +24,13 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/company.css">
-<meta name="theme-color" content="#f7f5ef">
+<meta name="theme-color" content="#f8f6f5">
+<script>try{if(!sessionStorage.seen){sessionStorage.seen=1;document.documentElement.classList.add("intro")}}catch{}</script>
 <script src="js/site.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ahmed Abdullah","jobTitle":"Full-stack software engineer","url":"https://gethub23.github.io/Portfolio-ai/","image":"https://gethub23.github.io/Portfolio-ai/assets/portrait.jpg","address":{"@type":"PostalAddress","addressLocality":"Mansoura","addressCountry":"EG"},"worksFor":{"@type":"Organization","name":"Awamer Alshabaka (AAIT)"},"sameAs":["https://www.linkedin.com/in/ahmed-abdullah-49b6a8170/","https://github.com/gethub23","https://gitlab.com/aa926626"]}</script>
 </head>
   <body>
+    <div class="splash" aria-hidden="true"><b><span>Ahmed Abdullah</span></b><i></i></div>
     <a class="skip" href="#main">Skip to content</a>
     <header class="top">
       <div class="wrap">
@@ -40,12 +42,17 @@
     </header>
 
     <main id="main">
-      <section class="hero wrap">
-        <h1>I build the whole product, from the system to the app.</h1>
-        <p>Full-stack software engineer with more than eight years in production systems, including three leading the team. Backend, web, mobile apps, and AI where it earns its place.</p>
-        <div class="actions">
-          <a class="button" href="mailto:aa926626@gmail.com?subject=An%20engineering%20role">Email me about a role</a>
-          <a class="button quiet" href="Ahmed_Abdullah_CV.pdf" download>Download CV</a>
+      <section class="hero">
+        <div class="wrap">
+          <div class="say">
+            <h1>I’m Ahmed. I build the whole product, from the system to the app.</h1>
+            <p>Full-stack software engineer with more than eight years in production systems, including three leading the team. Backend, web, mobile apps, and AI where it earns its place.</p>
+            <div class="actions">
+              <a class="button" href="mailto:aa926626@gmail.com?subject=An%20engineering%20role">Email me about a role</a>
+              <a class="button quiet" href="Ahmed_Abdullah_CV.pdf" download>Download CV</a>
+            </div>
+          </div>
+          <div class="me"><img src="assets/portrait.jpg" width="400" height="400" alt="Ahmed Abdullah, smiling, in a dark suit and bow tie"></div>
         </div>
       </section>
 
@@ -120,6 +127,10 @@
       </section>
 
       <section class="block wrap">
+        <p class="story">I work from Mansoura, and I’ve been building software since 2018. I led a team of 5 to 10 engineers for three years, then went back to building in March 2026. Lately that has meant <b><img src="assets/work/nexon-mark.webp" loading="lazy" decoding="async" alt=""> a loyalty platform running on 3.5 million codes,</b> <b><img src="assets/work/rxprometric-mark.webp" loading="lazy" decoding="async" alt=""> an exam bank that has reached 7,000 students,</b> and <b><img src="assets/work/a2z-mark.webp" loading="lazy" decoding="async" alt=""> the first product I made alone, from the design to the app.</b></p>
+      </section>
+
+      <section class="block wrap">
         <h2>More from 2026. <span>Released products first, then what I’m building now.</span></h2>
         <ul class="grid"><li>
             <div class="shot"><img class="web" src="assets/work/thimma.webp" width="1440" height="960" alt="Screens from Thimma" loading="lazy" decoding="async"></div>
@@ -170,15 +181,15 @@
       </section>
 
       <section id="expertise" class="block wrap">
-        <h2>Expert where systems get difficult. <span>Each area comes with the work that proved it.</span></h2>
-        <div class="columns">
-          <div><h3>Systems under heavy load</h3><p>NEXON took 300,000+ scans on its first day, and now runs on 3.5 million codes. Other services answer 10,000+ requests a second in under 100 milliseconds.</p></div>
-<div><h3>Real-time products</h3><p>Operations rooms for Manadib and Autobis that show every trip on one map, and live auctions with 1,000+ simultaneous bidders.</p></div>
-<div><h3>Leading engineers</h3><p>As team lead until March 2026: teams of 5 to 10, with architecture reviews, code standards and a plan stakeholders can follow.</p></div>
-<div><h3>Rescuing older systems</h3><p>Legacy code refactored step by step, and Core Web Vitals improved by 40 to 60%.</p></div>
-<div><h3>Full-stack delivery</h3><p>The system, website and control panel of NEXON, Waj Sports Club, Manadib, RxPrometricMCQ, Rabtah and Thimma. In A2Z, the design and the Flutter app too.</p></div>
-<div><h3>Engineering with AI</h3><p>AI finds faulty questions in RxPrometricMCQ, answers donors in Angethni and drafts plans in A2Z. I also build with Cursor, Claude and ChatGPT every day.</p></div>
-        </div>
+        <h2>Expert where systems get difficult. <span>Each one comes with the work that proved it.</span></h2>
+        <ul class="tiles">
+          <li><div><p class="big">3.5 million codes</p><h3>Systems under heavy load</h3><p>NEXON launched with one million and took 300,000+ scans on its first day. Three versions of its app ran at once on one system.</p></div><img src="assets/work/nexon-app.webp" loading="lazy" decoding="async" alt=""></li>
+<li><div><p class="big">Every trip, one map</p><h3>Real-time products</h3><p>Operations rooms for Manadib and Autobis follow every trip live, with its delays.</p></div><img src="assets/work/manadib-2-app.webp" loading="lazy" decoding="async" alt=""></li>
+<li><div><p class="big">AI drafts. People decide.</p><h3>Engineering with AI</h3><p>In A2Z the coach approves each plan. In RxPrometricMCQ about 12 pharmacists review the questions. In Angethni a chat answers donors. I also build with Cursor, Claude and ChatGPT every day.</p></div><img src="assets/work/a2z-draft.webp" loading="lazy" decoding="async" alt=""></li>
+<li><div><p class="big">11 of 15</p><h3>Built whole</h3><p>In 11 of the 15 projects on this page, the backend, website and control panel are all mine.</p></div></li>
+<li><div><p class="big">3 years</p><h3>Leading engineers</h3><p>Teams of 5 to 10, with architecture reviews, code standards and a plan stakeholders can follow.</p></div></li>
+<li><div><p class="big">40 to 60%</p><h3>Rescuing older systems</h3><p>Better Core Web Vitals, and legacy code refactored step by step.</p></div></li>
+        </ul>
       </section>
 
       <section class="block wrap">
@@ -249,15 +260,14 @@
               <a class="button" href="mailto:aa926626@gmail.com?subject=An%20engineering%20role">Email me about a role</a>
               <a class="button quiet" href="Ahmed_Abdullah_CV.pdf" download>Download CV</a>
             </div>
-            <dl class="reach">
-              <div><dt>Email</dt><dd><a href="mailto:aa926626@gmail.com">aa926626@gmail.com</a></dd></div>
-              <div><dt>Phone and WhatsApp</dt><dd><a href="tel:+201033323110"><bdi dir="ltr">+20 103 332 3110</bdi></a></dd></div>
-              <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/ahmed-abdullah-49b6a8170/">Ahmed Abdullah</a></dd></div>
-              <div><dt>GitHub</dt><dd><a href="https://github.com/gethub23">gethub23</a></dd></div>
-            </dl>
             <p>Need something built instead? <a href="solutions/">See what I build for clients</a></p>
           </div>
-          <img src="assets/portrait.jpg" width="400" height="400" loading="lazy" alt="Ahmed Abdullah, smiling, in a dark suit and bow tie">
+          <dl class="reach">
+            <div><dt>Email</dt><dd><a href="mailto:aa926626@gmail.com">aa926626@gmail.com</a></dd></div>
+            <div><dt>Phone and WhatsApp</dt><dd><a href="tel:+201033323110"><bdi dir="ltr">+20 103 332 3110</bdi></a></dd></div>
+            <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/ahmed-abdullah-49b6a8170/">Ahmed Abdullah</a></dd></div>
+            <div><dt>GitHub</dt><dd><a href="https://github.com/gethub23">gethub23</a></dd></div>
+          </dl>
         </div>
       </section>
     </main>

@@ -17,22 +17,30 @@ export default {
     navLabel: "Main",
   },
   hero: {
-    title: "I build the whole product, from the system to the app.",
+    title: "I’m Ahmed. I build the whole product, from the system to the app.",
     intro:
       "Full-stack software engineer with more than eight years in production systems, including three leading the team. Backend, web, mobile apps, and AI where it earns its place.",
     email: "Email me about a role",
     cv: "Download CV",
   },
+  /* A sentence with real screens inside it: strings are text, { img, text } shows that project's screen first. */
+  story: [
+    "I work from Mansoura, and I’ve been building software since 2018. I led a team of 5 to 10 engineers for three years, then went back to building in March 2026. Lately that has meant",
+    { img: "nexon", text: "a loyalty platform running on 3.5 million codes," },
+    { img: "rxprometric", text: "an exam bank that has reached 7,000 students," },
+    "and",
+    { img: "a2z", text: "the first product I made alone, from the design to the app." },
+  ],
   expertise: {
     title: "Expert where systems get difficult.",
-    subtitle: "Each area comes with the work that proved it.",
+    subtitle: "Each one comes with the work that proved it.",
     items: [
-      { name: "Systems under heavy load", proof: "NEXON took 300,000+ scans on its first day, and now runs on 3.5 million codes. Other services answer 10,000+ requests a second in under 100 milliseconds." },
-      { name: "Real-time products", proof: "Operations rooms for Manadib and Autobis that show every trip on one map, and live auctions with 1,000+ simultaneous bidders." },
-      { name: "Leading engineers", proof: "As team lead until March 2026: teams of 5 to 10, with architecture reviews, code standards and a plan stakeholders can follow." },
-      { name: "Rescuing older systems", proof: "Legacy code refactored step by step, and Core Web Vitals improved by 40 to 60%." },
-      { name: "Full-stack delivery", proof: "The system, website and control panel of NEXON, Waj Sports Club, Manadib, RxPrometricMCQ, Rabtah and Thimma. In A2Z, the design and the Flutter app too." },
-      { name: "Engineering with AI", proof: "AI finds faulty questions in RxPrometricMCQ, answers donors in Angethni and drafts plans in A2Z. I also build with Cursor, Claude and ChatGPT every day." },
+      { big: "3.5 million codes", name: "Systems under heavy load", proof: "NEXON launched with one million and took 300,000+ scans on its first day. Three versions of its app ran at once on one system." },
+      { big: "Every trip, one map", name: "Real-time products", proof: "Operations rooms for Manadib and Autobis follow every trip live, with its delays." },
+      { big: "AI drafts. People decide.", name: "Engineering with AI", proof: "In A2Z the coach approves each plan. In RxPrometricMCQ about 12 pharmacists review the questions. In Angethni a chat answers donors. I also build with Cursor, Claude and ChatGPT every day." },
+      { big: "11 of 15", name: "Built whole", proof: "In 11 of the 15 projects on this page, the backend, website and control panel are all mine." },
+      { big: "3 years", name: "Leading engineers", proof: "Teams of 5 to 10, with architecture reviews, code standards and a plan stakeholders can follow." },
+      { big: "40 to 60%", name: "Rescuing older systems", proof: "Better Core Web Vitals, and legacy code refactored step by step." },
     ],
   },
   work: {

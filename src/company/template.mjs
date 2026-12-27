@@ -3,8 +3,17 @@ import { each, escapeAll, head, header, mail, rootOf } from "../html.mjs";
 import { projectsIn } from "../projects.mjs";
 import { projectGrid, projectWindow } from "../work.mjs";
 
-const story = (p) =>
+const details = (p) =>
   `<dl>${each(p.forCompany, ([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`)}</dl>`;
+
+/** The screen beside each area of expertise, in the order of t.expertise.items. */
+const tileScreens = ["nexon-app", "manadib-2-app", "a2z-draft"];
+
+const tile = (e, i, root) =>
+  `<li><div><p class="big">${e.big}</p><h3>${e.name}</h3><p>${e.proof}</p></div>${tileScreens[i] ? `<img src="${root}assets/work/${tileScreens[i]}.webp" loading="lazy" decoding="async" alt="">` : ""}</li>`;
+
+const story = (parts, root) =>
+  parts.map((p) => typeof p === "string" ? p : `<b><img src="${root}assets/work/${p.img}-mark.webp" loading="lazy" decoding="async" alt=""> ${p.text}</b>`).join(" ");
 
 export const page = (raw) => {
   const t = escapeAll(raw);
@@ -30,17 +39,26 @@ export const page = (raw) => {
     ${header({ t, links: ["work", "expertise", "experience", "contact"], cross: { href: clients, label: t.clients } })}
 
     <main id="main">
-      <section class="hero wrap">
-        <h1>${t.hero.title}</h1>
-        <p>${t.hero.intro}</p>
-        <div class="actions">
-          <a class="button" href="${role}">${t.hero.email}</a>
-          <a class="button quiet" href="${cv}" download>${t.hero.cv}</a>
+      <section class="hero">
+        <div class="wrap">
+          <div class="say">
+            <h1>${t.hero.title}</h1>
+            <p>${t.hero.intro}</p>
+            <div class="actions">
+              <a class="button" href="${role}">${t.hero.email}</a>
+              <a class="button quiet" href="${cv}" download>${t.hero.cv}</a>
+            </div>
+          </div>
+          <div class="me"><img src="${root}assets/portrait.jpg" width="400" height="400" alt="${t.contact.portraitAlt}"></div>
         </div>
       </section>
 
       <section id="work" class="showcase wrap" aria-labelledby="work-title">
-        ${projectWindow({ ...work, title: t.work.title, details: story })}
+        ${projectWindow({ ...work, title: t.work.title, details })}
+      </section>
+
+      <section class="block wrap">
+        <p class="story">${story(t.story, root)}</p>
       </section>
 
       <section class="block wrap">
@@ -51,9 +69,9 @@ export const page = (raw) => {
 
       <section id="expertise" class="block wrap">
         <h2>${t.expertise.title} <span>${t.expertise.subtitle}</span></h2>
-        <div class="columns">
-          ${each(t.expertise.items, (e) => `<div><h3>${e.name}</h3><p>${e.proof}</p></div>`)}
-        </div>
+        <ul class="tiles">
+          ${each(t.expertise.items, (e, i) => tile(e, i, root))}
+        </ul>
       </section>
 
       <section class="block wrap">
@@ -92,15 +110,14 @@ export const page = (raw) => {
               <a class="button" href="${role}">${t.hire.email}</a>
               <a class="button quiet" href="${cv}" download>${t.hire.cv}</a>
             </div>
-            <dl class="reach">
-              <div><dt>${t.contact.labels.email}</dt><dd><a href="mailto:${site.email}">${site.email}</a></dd></div>
-              <div><dt>${t.contact.labels.phone}</dt><dd><a href="tel:${site.phone}"><bdi dir="ltr">${site.phoneLabel}</bdi></a></dd></div>
-              <div><dt>LinkedIn</dt><dd><a href="${site.linkedin}">Ahmed Abdullah</a></dd></div>
-              <div><dt>GitHub</dt><dd><a href="${site.github}">gethub23</a></dd></div>
-            </dl>
             <p>${t.hire.clientsText} <a href="${clients}">${t.hire.clientsLink}</a></p>
           </div>
-          <img src="${root}assets/portrait.jpg" width="400" height="400" loading="lazy" alt="${t.contact.portraitAlt}">
+          <dl class="reach">
+            <div><dt>${t.contact.labels.email}</dt><dd><a href="mailto:${site.email}">${site.email}</a></dd></div>
+            <div><dt>${t.contact.labels.phone}</dt><dd><a href="tel:${site.phone}"><bdi dir="ltr">${site.phoneLabel}</bdi></a></dd></div>
+            <div><dt>LinkedIn</dt><dd><a href="${site.linkedin}">Ahmed Abdullah</a></dd></div>
+            <div><dt>GitHub</dt><dd><a href="${site.github}">gethub23</a></dd></div>
+          </dl>
         </div>
       </section>
     </main>

@@ -49,13 +49,15 @@ export const head = ({ t, name, extra = "" }) => {
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="${root}css/base.css">
 <link rel="stylesheet" href="${root}css/${name}.css">
-<meta name="theme-color" content="#f7f5ef">
+<meta name="theme-color" content="#f8f6f5">
+<script>try{if(!sessionStorage.seen){sessionStorage.seen=1;document.documentElement.classList.add("intro")}}catch{}</script>
 <script src="${root}js/site.js" defer></script>
 ${extra}</head>`;
 };
 
 /** The sticky header. Both sites use it; cross links to the other site. */
-export const header = ({ t, links, cross }) => `<a class="skip" href="#main">${t.ui.skip}</a>
+export const header = ({ t, links, cross }) => `<div class="splash" aria-hidden="true"><b><span>${t.name}</span></b><i></i></div>
+    <a class="skip" href="#main">${t.ui.skip}</a>
     <header class="top">
       <div class="wrap">
         <a class="name" href="./">${t.name}</a>
