@@ -75,7 +75,7 @@ export default {
       {
         role: "Team lead",
         place: "Awamer Alshabaka (AAIT), Mansoura",
-        period: "2023 to March 2026",
+        period: "January 2023 to March 2026",
         points: [
           "Led and mentored teams of 5 to 10 engineers, and set the coding standard through architecture reviews.",
           "Designed FinTech and e-commerce systems that handle millions of transactions.",
@@ -84,9 +84,9 @@ export default {
         ],
       },
       {
-        role: "Senior software engineer",
+        role: "Junior, then senior software engineer",
         place: "Awamer Alshabaka (AAIT), Mansoura",
-        period: "2018 to 2023",
+        period: "September 2018 to January 2023",
         points: [
           "Delivered more than 100 production projects in logistics, healthcare, education, e-commerce and FinTech.",
           "Built services that answer 10,000+ requests a second in under 100 milliseconds.",
@@ -96,11 +96,17 @@ export default {
       {
         role: "Freelance developer and system architect",
         place: "Remote",
-        period: "2018 to 2022",
+        period: "September 2018 to October 2022",
         points: [
           "Built custom Laravel and PHP backends, and marketplaces with Stripe and PayPal payments.",
           "Designed MySQL databases that take 100,000+ transactions a day.",
         ],
+      },
+      {
+        role: "PHP developer",
+        place: "7'ps",
+        period: "February to August 2018",
+        points: ["Helped build a multi-vendor e-commerce product in native PHP, which the company sold more than once."],
       },
     ],
     skillsTitle: "What I work with",
